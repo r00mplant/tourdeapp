@@ -71,45 +71,27 @@ function Lines() {
             </h1>
                 {
                     lines.map((line) => (
-                        <div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>
-                                    Line
-                                </th>
-                                <th>
-                                    Attributes
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <th> {line.id} </th>
-                            <td>
-                                {
-                                    line.name
-                                }
-                                <div>
-                                    {
-                                        line.name
-                                    }
-                                </div>
+                        <div key={line.id}
+                        className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
+                            <div className="items-start text-center">
+                                <h2 className="font-bold">
+                                    {line.name}
+                                </h2>
+                                <span> 
+                                    {line.number}
+                                </span>
                                 <br />
-                                {
-                                    line.number
-                                }
+                            </div>
+
+                            <div className="col-span-12 border-b border-neutral-200 my-2">
+                                <p>Type: {line.type}</p>
+                                <p>Color on the map: {line.colour}</p>
+                                <p>Idnetifiation: {line.id}</p>
                                 <br />
-                                {
-                                    line.colour
-                                }
-                                <br />
-                                {
-                                    line.type
-                                }
-                            </td>
-                        </tbody>
-                    </table>
-                </div>
+                            </div>                    
+
+
+                        </div>
                     ))
                 }          
             
