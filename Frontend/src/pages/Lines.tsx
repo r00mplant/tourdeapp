@@ -83,12 +83,13 @@ function Lines() {
                                 <br />
                             </div>
 
-                            <div className="col-span-12 border-b border-neutral-200 my-2">
+                            <div >
                                 <p>Type: {line.type}</p>
                                 <p>Color on the map: {line.colour}</p>
                                 <p>Idnetifiation: {line.id}</p>
                                 <br />
-                            </div>                    
+                            </div>       
+                            <div className="col-span-12 border-b border-neutral-200"></div>             
 
 
                         </div>
