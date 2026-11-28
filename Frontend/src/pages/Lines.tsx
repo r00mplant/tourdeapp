@@ -66,6 +66,7 @@ function Lines() {
     return (
         <>
         <div>
+            <Suspense fallback={ "loading Lines..." }>
             <h1>
                 Lines on the Thing differrent Academy campus
             </h1>
@@ -103,6 +104,8 @@ function Lines() {
                     :<p>Enjoy your ride</p>
                 }
             </div>
+            </Suspense>
+            
         </div>
         </>
     )
