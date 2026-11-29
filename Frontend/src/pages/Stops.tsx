@@ -172,18 +172,25 @@ function Stops() {
                     id="outlined-basics"
                     onChange={(event) => setSearchStopName(event.target.value)} 
                 />
-                <button className="navigationButton" onClick={() => (
+                <div>
+                    <button className="navigationButton" onClick={() => (
                     searchStops()
-                )}>
-                    Search
-                </button>
-
-                <button className="navigationButton"
-                onClick={() => (
-                    clearSearch()
-                )}>
+                    )}>
+                        Search
+                    </button>
+                </div>
+                
+                <div>
+                    <button className="navigationButton"
+                        onClick={() => (
+                        clearSearch()
+                    )}>
                     clear Search 
-                </button>
+                    </button>
+                </div>
+                
+
+                
             
             <div className="selection_field">
                 <FormControl>

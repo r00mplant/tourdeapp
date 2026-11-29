@@ -211,7 +211,7 @@
 
     html, body, #root {
         width: auto;
-        min-height: auto;
+        min-height: 100%;
         margin: 0;
         text-align: center;
         border-inline: 1px solid var(--base-black);
@@ -222,16 +222,26 @@
 
     body {
         background: var(--gradient-primary);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
         color: var(--color-text-body);
         font-family: 'Dosis';
         overflow-x: hidden;
         min-width: 320px;
     }
-    h1, h2, h3, h4 {
+    
+    
+    a { color: var(--color-text-link);}
+    p { margin: 0;}
+    
+}
+
+h1, h2, h3, h4 {
         font-family: 'Dosis', sans-serif;
         font-weight: 500;
         color: var(--text-heading);
-    }
+}
 
     h1 {
         font-size: 56px;
@@ -240,7 +250,7 @@
             font-size: 36px;
             margin: 20px 0;
         }
-    }
+}
     h2 {
         font-size: 24px;
         line-height: 118%;
@@ -249,11 +259,6 @@
         @media (max-width: 1024px) {
             font-size: 20px;
         }
-    }
-    
-    a { color: var(--color-text-link);}
-    p { margin: 0;}
-    
 }
 
 .topNavBar {
@@ -269,8 +274,12 @@
 
 .navigationButton {
     @apply
+    rounded-4xl
     shadow-medium
-    bg-bg-sunken
+    bg-primary-dark
     hover:bg-bg-elevated
     hover:cursor-pointer
+    active:bg-secondary-light
+    focus-visible:bg-primary-dark
+    focus-visible:outline-2 outline-secondary ring-offset-1
 }
