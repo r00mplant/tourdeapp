@@ -10,4 +10,6 @@ __all__ = ["HealthResponse",
            "StopResponse",
            "StopListResponse",
            "LineResponse",
-           "LineListResponse"]
+           "LineListResponse",
+           "LineCreateRequest"
+           ]

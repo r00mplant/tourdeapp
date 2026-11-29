@@ -20,6 +20,7 @@ services:
       - /app/__pycache__
     environment:
       - DATABASE_URL=postgresql+psycopg2://admin:admin1234@postgresql:5432/tourdeapp
+      - ADMIN_KEY=Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk=
     depends_on:
       postgresql:
         condition: service_healthy

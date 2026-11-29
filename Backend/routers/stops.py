@@ -11,8 +11,9 @@ from schemes.stops import StopListResponse, StopResponse, StopCreateRequest
 from schemes.errors import ErrorResponse
 from models import Stop
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import os
 
-ADMIN_KEY = "Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk="
+ADMIN_KEY = os.getenv("ADMIN_KEY", "Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk=")
 
 security = HTTPBearer(auto_error=False)
 

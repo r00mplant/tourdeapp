@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 class LineResponse(BaseModel):
     id: int
@@ -11,3 +11,13 @@ class LineResponse(BaseModel):
 class LineListResponse(BaseModel):
     lines: list[LineResponse]
     model_config = {"from_attributes": True}
+
+class CreateLineRequest(BaseModel):
+    number: str
+    name: str
+    type: str
+    colour: str
+
+    model_config = {"from_attributes": True}
+    model_config = ConfigDict(extra="forbid")
+    
