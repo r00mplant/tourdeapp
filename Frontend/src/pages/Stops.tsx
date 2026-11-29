@@ -8,26 +8,26 @@ function Stops() {
     class Stop {
         id: number;
         name: string;
-        wheelchair_accessable: boolean
+        wheelchair_accessible: boolean
         has_shelter: boolean
-        has_ticket_machene: boolean
+        has_ticket_machine: boolean
         image_url?: string
 
         constructor (
             id:number,
             name: string,
-            wheelchair_accessable: boolean,
+            wheelchair_accessible: boolean,
             has_shelter: boolean,
-            has_ticket_machene: boolean,
+            has_ticket_machine: boolean,
             image_url?: string
 
         ) {
             this.id = id;
             this.name = name;
            
-            this.wheelchair_accessable = wheelchair_accessable;
+            this.wheelchair_accessible = wheelchair_accessible;
             this.has_shelter = has_shelter;
-            this.has_ticket_machene = has_ticket_machene;
+            this.has_ticket_machine = has_ticket_machine;
             this.image_url = image_url        
         }
     }
@@ -77,7 +77,7 @@ function Stops() {
 
     const [searchStopName, setSearchStopName] = useState("")
     const [has_shelter , setHasShelter] = useState<boolean | undefined>(undefined)
-    const [ticket_machine_available, setTicketMacheneAvailable] = useState<boolean | undefined> (undefined)
+    const [ticket_machine_available, setTicketmachineAvailable] = useState<boolean | undefined> (undefined)
     const [wheelchair_accessible, setWheelchairAccessible ] = useState<boolean | undefined> (undefined)
     const [searchE, setSearchE] = useState<boolean> (false)
     const [searchError, setSearchError] = useState<string | null>(null)
@@ -148,7 +148,7 @@ function Stops() {
     function clearSearch() {
         setSearchStopName("")
         setHasShelter(undefined)
-        setTicketMacheneAvailable(undefined)
+        setTicketmachineAvailable(undefined)
         setWheelchairAccessible(undefined)
         
         listStops()
@@ -194,7 +194,7 @@ function Stops() {
                         ? ""
                         : String(has_shelter)
                     }
-                    label="Has Shelter"
+                    label="Has shelter"
                     onChange={(event) => {
                         const value = event.target.value;
 
@@ -254,7 +254,7 @@ function Stops() {
                     onChange={(event) => {
                         const value = event.target.value;
 
-                        setTicketMacheneAvailable(
+                        setTicketmachineAvailable(
                             value === ""
                             ? undefined
                             : value === "true"
@@ -308,7 +308,7 @@ function Stops() {
                                 <td>
                                     <div>
                                         {
-                                            stop.wheelchair_accessable
+                                            stop.wheelchair_accessible
                                             ? <p>Accessible with wheelchair</p>
                                             : <p>Not accessible with wheelchair</p>
                                         }
@@ -324,7 +324,7 @@ function Stops() {
 
                                     <div>
                                         {
-                                            stop.has_ticket_machene
+                                            stop.has_ticket_machine
                                             ? <p>Ticket machine: available</p>
                                             : <p>Ticket machine: not available</p>
                                         }

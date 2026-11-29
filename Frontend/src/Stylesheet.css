@@ -11,15 +11,15 @@
 }
 
 :root {
-    --primary-default: #0e6dad;
-    --primary-dark: #0b558a;
+    --primary-default: #0070bb;
+    --primary-dark: #0257A5;
     --primary-light: #579bdf;
     --primary-subtle: #0e6dad1a;
     --primary-foreground: #ffffff;
 
     /*secondary*/
     --secondary-default: #91f5ad;
-    --secondary-dark: #78db95;
+    --secondary-dark: #6DD4B1;
     --secondary-light: #c9fbdf;
     --secondary-subtle: #91f5ad1a;
     --secondary-foreground: #18181b;
@@ -37,16 +37,16 @@
     --neutral-900: #0e0b0e;
 
     /*text*/
-    --text-heading: #1a1a1a;
-    --text-body: #1a1a1a;
+    --text-heading: #ffffff;
+    --text-body: #ffffff;
     --text-muted: #6a676a;
-    --text-inverse: #ffffff;
+    --text-inverse: #1a1a1a;
     --text-link: #0e6dad;
 
     /*bkg*/
-    --bg-page: #ebf4f5;
+    --bg-page: #2592B8; /*tean*/
     --bg-surface: #ffffff;
-    --bg-highlighted: #fefdfe;
+    --bg-highlighted: #49B3B4;
     --bg-backset: #d4d6d6;
 
     /*border*/
@@ -209,22 +209,25 @@
         box-border;
     }
 
-    body {
-        background-color: var(--color-bg-page);
-        color: var(--color-text-body);
-        font-family: 'Dosis';
-        overflow-x: hidden;
-        min-width: 320px;
-    }
-
     html, body, #root {
         width: auto;
         min-height: auto;
         margin: 0;
         text-align: center;
+        border-inline: 1px solid var(--base-black);
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
     }
 
-    h1, h2 {
+    body {
+        background: var(--gradient-primary);
+        color: var(--color-text-body);
+        font-family: 'Dosis';
+        overflow-x: hidden;
+        min-width: 320px;
+    }
+    h1, h2, h3, h4 {
         font-family: 'Dosis', sans-serif;
         font-weight: 500;
         color: var(--text-heading);
@@ -232,7 +235,6 @@
 
     h1 {
         font-size: 56px;
-        letter-spacing: -1.68px;
         margin: 32px 0;
         @media (max-width: 1024px) {
             font-size: 36px;
@@ -252,4 +254,23 @@
     a { color: var(--color-text-link);}
     p { margin: 0;}
     
+}
+
+.topNavBar {
+    @apply
+    bg-bg-elevated
+    text-white
+    flex
+    flex-row
+    items-center-safe
+    justify-center
+    gap-2
+}
+
+.navigationButton {
+    @apply
+    shadow-medium
+    bg-bg-sunken
+    hover:bg-bg-elevated
+    hover:cursor-pointer
 }
