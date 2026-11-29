@@ -1,3 +1,4 @@
+import { GlassCard } from "@glinui/ui";
 import { svgIconClasses, useScrollTrigger } from "@mui/material";
 import { useEffect, useState, Suspense } from "react";
 
@@ -66,14 +67,14 @@ function Lines() {
     return (
         <>
         <div>
-            <Suspense fallback={ "loading Lines..." }>
             <h1>
                 Lines on the Thing differrent Academy campus
             </h1>
                 {
                     lines.map((line) => (
-                        <div key={line.id}
-                        className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
+                        <GlassCard key={line.id}>
+                            <div key={line.id}
+                            className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
                             <div className="items-start text-center">
                                 <h2 className="font-bold">
                                     {line.name}
@@ -87,13 +88,15 @@ function Lines() {
                             <div >
                                 <p>Type: {line.type}</p>
                                 <p>Color on the map: {line.colour}</p>
-                                <p>Idnetifiation: {line.id}</p>
+                                <p>Identification: {line.id}</p>
                                 <br />
                             </div>       
                             <div className="col-span-12 border-b border-neutral-200"></div>             
 
 
-                        </div>
+                            </div>
+                        </GlassCard>
+                        
                     ))
                 }          
             
@@ -103,9 +106,7 @@ function Lines() {
                     ?<p>No Lines on the System</p>
                     :<p>Enjoy your ride</p>
                 }
-            </div>
-            </Suspense>
-            
+            </div>            
         </div>
         </>
     )
