@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import './Stylesheet.css'
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Home from  "./pages/Home"
+import { Button } from "@glinui/ui";
 
 
 import Stops from "./pages/Stops"
@@ -26,23 +27,32 @@ function TdA() {
     return (
         <>
         <div className="topNavBar">
-            <button className="navigationButton" onClick={() => (
+            <Button
+            variant="ghost"
+            onClick={() => (
                 navigateTo('/stops')
-            )}> Stops </button>
+            )}>
+                Stops
 
-            <button className="navigationButton" onClick={() => (
+            </Button>
+
+            <Button
+            variant="ghost"
+            onClick={() => (
                 navigateTo('/')
             )}>
-                Home 
-            </button>
+                Home
 
-            <button className="navigationButton" onClick={() => (
+            </Button>
+
+            <Button
+            variant="ghost"
+            onClick={() => (
                 navigateTo('/lines')
             )}>
                 Lines
-            </button>
 
-
+            </Button>
         </div>        
             <Routes>
                 <Route path="/" element={<Home/>} />

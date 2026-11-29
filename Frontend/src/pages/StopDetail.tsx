@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 import "./Stops"
 import "./StopDetail.css"
+import { Button } from "@glinui/ui";
 
 
 function StopDetail() {
@@ -79,13 +80,17 @@ function StopDetail() {
                         ? <div><img src={detailledStop.image_url} className="w-1/2 h-auto block mx-auto" alt="" /></div>
                         : <div> <p>Stop has no image</p> </div>
                     }
-                    <button className="navigationButton"
+
+                    <Button
+                    variant="outline" 
                     onClick={() => (
                         navigateTo("/stops")
                     )}
+                    className="p-2"
                     >
                         Back
-                    </button>
+
+                    </Button>
                     {
                         serverError !== null
                     

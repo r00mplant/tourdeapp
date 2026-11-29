@@ -1,5 +1,7 @@
-@import "@glinui/tokens/theme.css";
 @import "tailwindcss";
+@import "@glinui/tokens/theme.css";
+
+@source "../node_modules/@glinui/ui/dist";
 
 
 @font-face {
@@ -283,3 +285,9 @@ h1, h2, h3, h4 {
     focus-visible:bg-primary-dark
     focus-visible:outline-2 outline-secondary ring-offset-1
 }
+
+.visitStopButton {
+    @apply
+    hover:cursor-pointer
+}
+

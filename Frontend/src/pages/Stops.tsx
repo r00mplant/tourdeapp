@@ -2,6 +2,7 @@ import { cloneElement, useEffect, useState } from "react"
 import "./Stops.css"
 import { useNavigate } from "react-router-dom";
 import {FormControl, InputLabel, Select, MenuItem, TextField} from "@mui/material"
+import { Button } from "@glinui/ui";
 
 function Stops() {
 
@@ -173,20 +174,29 @@ function Stops() {
                     onChange={(event) => setSearchStopName(event.target.value)} 
                 />
                 <div>
-                    <button className="navigationButton" onClick={() => (
+                    <Button
+                    className="searchButton"
+                    variant="glass"
+                    onClick={() => (
                     searchStops()
-                    )}>
+                    )}
+                    >
                         Search
-                    </button>
+
+                    </Button>
                 </div>
                 
                 <div>
-                    <button className="navigationButton"
+                    <Button
+                    variant="ghost"
+                    className="searchButton"
                         onClick={() => (
                         clearSearch()
-                    )}>
-                    clear Search 
-                    </button>
+                    )}
+                    >
+                        clear Search
+
+                    </Button>
                 </div>
                 
 
@@ -336,11 +346,18 @@ function Stops() {
                                             : <p>Ticket machine: not available</p>
                                         }
                                     </div>
-                                    <button className="navigationButton hover:cursor-pointer" onClick={() => (
-                                        navigateTo(`./${stop.id}`)
-                                    )}>
-                                        Visit the Stop!
-                                    </button>
+                                    <div className="p-10">
+                                        <Button 
+                                            variant="glass"
+                                            className="visitStopButton"   
+                                        onClick={() => (
+                                            navigateTo(`./${stop.id}`)
+                                        )}
+                                            >
+                                            Visit the Stop!
+                                        </Button>
+                                    </div>
+                                    
                                     
                                 </td>
                             </tr>

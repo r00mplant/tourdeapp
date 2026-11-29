@@ -90,10 +90,7 @@ function Lines() {
                                 <p>Color on the map: {line.colour}</p>
                                 <p>Identification: {line.id}</p>
                                 <br />
-                            </div>       
-                            <div className="col-span-12 border-b border-neutral-200"></div>             
-
-
+                            </div>
                             </div>
                         </GlassCard>
                         
