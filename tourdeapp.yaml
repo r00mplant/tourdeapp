@@ -28,8 +28,6 @@ build:
   - name: frontend
     context: ./Frontend
     dockerfile: ./Frontend/dockerfile
-    build_args:
-      ADMIN_KEY: Kyqc49jIM+5+D0Sed8ZQ671gxkd7W/bBTWjDtZ0Zrgk=
   - name: caddy
     context: ./Caddy
     dockerfile: ./Caddy/dockerfile

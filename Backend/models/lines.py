@@ -10,8 +10,8 @@ class Line(Base):
     type = Column(String, index=True, nullable=False)
     colour = Column(String, index=True, nullable=False, unique=True)
 
-class Journey(Base):
-    __tablename__ = "journeys"
+class Route(Base):
+    __tablename__ = "routes"
 
     id = Column(Integer, primary_key=True, index=True)
     line_id = Column(Integer, ForeignKey("lines.id"), index=True, nullable=False) 
