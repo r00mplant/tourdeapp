@@ -73,7 +73,7 @@ function Lines() {
                 {
                     lines.map((line) => (
                         <GlassCard key={line.id}>
-                            <div key={line.id}
+                            <div
                             className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
                             <div className="items-start text-center">
                                 <h2 className="font-bold">

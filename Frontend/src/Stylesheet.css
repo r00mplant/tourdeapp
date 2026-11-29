@@ -221,7 +221,7 @@
     }
 
     body {
-        background-color: var(--color-bg-page);
+        background: var(--gradient-primary);
         color: var(--color-text-body);
         font-family: 'Dosis';
         overflow-x: hidden;

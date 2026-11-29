@@ -14,7 +14,7 @@ function StopDetail() {
     interface Stop {
         id: number;
         name: string;
-        wheelchair_accessable: boolean;
+        wheelchair_accessible: boolean;
         has_shelter: boolean;
         has_ticket_machine: boolean;
         image_url?: string;
@@ -108,7 +108,7 @@ function StopDetail() {
                         }
 
                         {
-                            detailledStop.wheelchair_accessable
+                            detailledStop.wheelchair_accessible
                             ? <p>And it is accessible with a wheelchair</p>
                             : <p>But it is not accessible with a wheelchair</p>
                         }
