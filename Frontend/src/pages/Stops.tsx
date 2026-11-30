@@ -3,6 +3,7 @@ import "./Stops.css"
 import { useNavigate } from "react-router-dom";
 import {FormControl, InputLabel, Select, MenuItem, TextField} from "@mui/material"
 import { Button } from "@glinui/ui";
+//import { Card, CardContent, CardDescription, CardHeader, CardTitle, Field, FieldControl, FieldDescription, FieldLabel} from "@glinui/ui"
 
 function Stops() {
 
@@ -165,7 +166,7 @@ function Stops() {
                 Stops: 
             </h1>
 
-            <div className="max-w-1/2 ">   
+            <div className="max-w-full">   
                 <TextField 
                     label="Search for Stops"
                     value={searchStopName}
@@ -300,69 +301,60 @@ function Stops() {
 
             : stops.map((stop) => (
                 <div key={stop.id}
-                className={`flex grid-cols-1 md:grid-cols-2 items-center w-full ${
+                className={`flex grid-cols-1 md:grid-cols-2 items-center w-full `} /*${
                     stop.id % 2 === 0
                     ? "flex-row-reverse text-right"
                     : "flex-row text-left"
-                }`}
+                }*/
                 >
                     {
                         stop.image_url 
-                        ? <div><img src={stop.image_url} className="scale-90 hover:cursor-pointer" onClick={() => (
+                        ? <div><img src={stop.image_url} className="scale-80 hover:cursor-pointer" onClick={() => (
                             navigateTo(`./${stop.id}`)
                         )}/></div>
                         :   <div> <p> no Image </p> </div>
                     } 
 
-                    <table className="tg w-full">
-                        <thead>
-                            <tr>
-                                <th> <h2>{stop.name}</h2> </th>
-                            </tr>
-                        </thead>    
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <div>
-                                        {
-                                            stop.wheelchair_accessible
-                                            ? <p>Accessible with wheelchair</p>
-                                            : <p>Not accessible with wheelchair</p>
-                                        }
-                                    </div>
-                                    
-                                    <div>
-                                        {
-                                            stop.has_shelter
-                                            ? <p>Has a shelter</p>
-                                            : <p>Has no shelter</p>
-                                        }
-                                    </div>
+                    <div className="tg w-full">
+                        <h2>
+                            {stop.name}
+                        </h2>
+                        <div>
+                            {
+                                stop.wheelchair_accessible
+                                ? <p>Accessible with wheelchair</p>
+                                : <p>Not accessible with wheelchair</p>
+                            }
+                        </div>
 
-                                    <div>
-                                        {
-                                            stop.has_ticket_machine
-                                            ? <p>Ticket machine: available</p>
-                                            : <p>Ticket machine: not available</p>
-                                        }
-                                    </div>
-                                    <div className="p-10">
-                                        <Button 
-                                            variant="glass"
-                                            className="visitStopButton"   
-                                        onClick={() => (
-                                            navigateTo(`./${stop.id}`)
-                                        )}
-                                            >
-                                            Visit the Stop!
-                                        </Button>
-                                    </div>
-                                    
-                                    
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>      
+                        <div>
+                            {
+                                stop.has_shelter
+                                ? <p>Has a shelter</p>
+                                : <p>Has no shelter</p>
+                            }
+                        </div>
+
+                        <div>
+                            {
+                                stop.has_ticket_machine
+                                ? <p>Ticket machine: available</p>
+                                : <p>Ticket machine: not available</p>
+                            }
+                        </div>
+
+                        <div className="p-10">
+                            <Button 
+                                variant="glass"
+                                className="visitStopButton"   
+                                onClick={() => (
+                                    navigateTo(`./${stop.id}`)
+                                )}
+                            >
+                                Visit the Stop!
+                            </Button>
+                        </div>
+                    </div>    
                 </div>
             ))
         }    

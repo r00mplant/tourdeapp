@@ -3,5 +3,10 @@
 
 .selection_field {
     @apply
-    grid grid-cols-1 md:grid-cols-3 gap-4
+    grid 
+    grid-cols-1 
+    md:grid-cols-3 
+    gap-4
+    items-center
+    border-white
 }

@@ -15,6 +15,9 @@ import './pages/StopDetail'
 import Lines from "./pages/Lines";
 import './pages/Lines'
 
+import LineDetail from "./pages/LineDetail";
+import './pages/LineDetail'
+
 function TdA() {
     const navigateTo = useNavigate()
 
@@ -59,6 +62,7 @@ function TdA() {
                 <Route path="/stops" element={<Stops />} />
                 <Route path="/stops/:stop_id" element={<StopDetail />} />
                 <Route path="/lines" element={<Lines />} />
+                <Route path="/lines/:line_id" element={< LineDetail />} />
             </Routes>        
         </>
     )

@@ -1,6 +1,7 @@
 import { GlassCard } from "@glinui/ui";
 import { svgIconClasses, useScrollTrigger } from "@mui/material";
 import { useEffect, useState, Suspense } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Lines() {
 
@@ -10,6 +11,7 @@ function Lines() {
         name: string;
         type: string;
         colour: string;
+        //detail?: string;
 
         constructor (
             id: number,
@@ -17,12 +19,14 @@ function Lines() {
             name: string,
             type: string,
             colour: string,
+            //detail?: string;
         ) {
             this.id = id;
             this.number = number;
             this.name = name;
             this.type = type;
             this.colour = colour;
+            //this.detail = deatil;
         }
 
     }
@@ -64,6 +68,8 @@ function Lines() {
         listLines()
     }, []);
 
+    const navigateTo = useNavigate()
+
     return (
         <>
         <div>
@@ -72,7 +78,11 @@ function Lines() {
             </h1>
                 {
                     lines.map((line) => (
-                        <GlassCard key={line.id}>
+                        <GlassCard key={line.id}
+                        onClick={() => (
+                            navigateTo(`/lines/${line.id}`)
+                        )}
+                        >
                             <div
                             className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
                             <div className="items-start text-center">
