@@ -1,9 +1,11 @@
 import { cloneElement, useEffect, useState } from "react"
 import "./Stops.css"
 import { useNavigate } from "react-router-dom";
-import {FormControl, InputLabel, Select, MenuItem, TextField} from "@mui/material"
-import { Button } from "@glinui/ui";
-//import { Card, CardContent, CardDescription, CardHeader, CardTitle, Field, FieldControl, FieldDescription, FieldLabel} from "@glinui/ui"
+//import {FormControl, InputLabel, Select, MenuItem, TextField} from "@mui/material"
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select } from "@glinui/ui";
+import { Field, FieldControl, FieldDescription, FieldLabel } from "../components/ui/field"
+//import {} from "@glinui/ui"
+import { ArrowRightIcon } from "@phosphor-icons/react"
 
 function Stops() {
 
@@ -166,6 +168,78 @@ function Stops() {
                 Stops: 
             </h1>
 
+            <div>
+                <Card
+                variant="glass"
+                className="max-w-full items-center"
+                >
+                    <CardHeader>
+                        <CardTitle> Search </CardTitle>
+                        <CardDescription> Search for Stops </CardDescription>
+                    </CardHeader>
+
+                    <CardContent className="divide-y divide-border/50">
+                        <Field orientation="responsive" className="py-3.5 first:pt-0">
+                            <div className="fieldLabelDescriptionContainer">
+                                <FieldLabel> 
+                                    Shelter
+                                </FieldLabel>
+
+                                <FieldDescription> 
+                                    Whether the stop has a shelter or not 
+                                </FieldDescription>
+                            </div>
+                            <FieldControl>
+                                <Select
+                                variant="frosted"
+                                className="md:w-36"
+                                value={has_shelter?.toString() ?? ""}
+                                onChange={(event) => {
+                                    setHasShelter(
+                                        event.target.value === "true"
+                                        ? true
+                                        : event.target.value === "false"
+                                            ?false
+                                            : undefined
+                                    );
+                                }}
+                                options={[
+                                    {value: "", label: "---"},
+                                    {value: "true", label: "available"},
+                                    {value: "false", label: "not available"}
+                                ]}
+
+                                />
+                            </FieldControl>
+
+                        </Field>
+                        <Field orientation="responsive" className="py-3">
+                            <div className="fieldLabelDescriptionContainer">
+                                <FieldLabel>
+                                    Apply search
+                                </FieldLabel>
+                                <FieldDescription></FieldDescription>
+                            </div>
+                            <FieldControl>
+                                <Button
+                                variant="outline"
+                                className="inline-flex items-center gap-2"
+                                onClick={() => (
+                                    searchStops()
+                                )}
+                                >
+                                    Apply
+                                    <ArrowRightIcon weight="bold" />
+                                </Button>
+                            </FieldControl>
+                        </Field>
+                    </CardContent>
+                </Card>
+            </div>
+
+            {
+                /*
+            
             <div className="max-w-full">   
                 <TextField 
                     label="Search for Stops"
@@ -288,7 +362,8 @@ function Stops() {
 
                 </FormControl>
             </div>
-        </div>
+        </div> 
+        */ }
 
         {
             stops.length === 0

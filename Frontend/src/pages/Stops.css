@@ -10,3 +10,10 @@
     items-center
     border-white
 }
+
+.fieldLabelDescriptionContainer {
+    @apply
+    grid 
+    flex-auto 
+    gap-0.5 
+}
