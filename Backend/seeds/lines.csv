@@ -1,4 +1,4 @@
 id,number,name,type,color
-1,1,Green Line ,Metro,Green
-2,2,Yellow Line ,Metro,Yellow
-3,3,Red Line ,Metro,Red
+1,1,Green Line ,Metro,#3d9b72
+2,2,Yellow Line ,Metro,#d4a72c
+3,3,Red Line ,Metro,#c74646
