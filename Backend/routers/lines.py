@@ -106,7 +106,7 @@ def update_line(line_id: int, line: CreateLineRequest, response : fastapi.Respon
         color=line.color
     )
 
-@router.delete("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
+@router.delete("/{line_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_line(line_id: int, response : fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     query = db.query(Line).filter(Line.id == line_id)
 
@@ -131,11 +131,5 @@ def delete_line(line_id: int, response : fastapi.Response, db: Session = Depends
         db.rollback()
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Database error: {str(e)}")
 
-    response.status_code = status.HTTP_200_OK
-    return LineBaseResponse(
-        id=line_to_delete.id,
-        number=line_to_delete.number,
-        name=line_to_delete.name,
-        type=line_to_delete.type,
-        color=line_to_delete.color
-    )
+    response.status_code = status.HTTP_204_NO_CONTENT
+    return None
