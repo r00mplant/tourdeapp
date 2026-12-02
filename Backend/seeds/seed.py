@@ -39,7 +39,7 @@ def seed_lines(db: Session = Session(bind=engine)):
                     number=row["number"],
                     name=row["name"],
                     type=row["type"],
-                    colour=row["colour"],
+                    color=row["color"],
                 )
                 lines.append(line)
             db.add_all(lines)

@@ -46,7 +46,7 @@ def get_line(line_id: int, response = fastapi.Response, db: Session = Depends(ge
         number=line.number,
         name=line.name,
         type=line.type,
-        colour=line.colour,
+        color=line.color,
         routes=[lineRouteResponse(id=r.id, direction=r.direction) for r in routes]
     )
 
@@ -55,6 +55,14 @@ def create_line(line: CreateLineRequest, response = fastapi.Response, db: Sessio
     
     line_data = line.model_dump()
     new_line = Line(**line_data)
+
+    query = db.query(Line).filter(Line.number == new_line.number)
+    if query.count() > 0:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Line with this number already exists")
+
+    query = db.query(Line).filter(Line.color == new_line.color)
+    if query.count() > 0:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Line with this color already exists")
 
     try:
         db.add(new_line)
@@ -70,7 +78,7 @@ def create_line(line: CreateLineRequest, response = fastapi.Response, db: Sessio
         number=new_line.number,
         name=new_line.name,
         type=new_line.type,
-        colour=new_line.colour,
+        color=new_line.color,
     )
 
 @router.put("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
@@ -95,7 +103,7 @@ def update_line(line_id: int, line: CreateLineRequest, response = fastapi.Respon
         number=line.number,
         name=line.name,
         type=line.type,
-        colour=line.colour
+        color=line.color
     )
 
 @router.delete("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
@@ -129,5 +137,5 @@ def delete_line(line_id: int, response = fastapi.Response, db: Session = Depends
         number=line_to_delete.number,
         name=line_to_delete.name,
         type=line_to_delete.type,
-        colour=line_to_delete.colour
+        color=line_to_delete.color
     )

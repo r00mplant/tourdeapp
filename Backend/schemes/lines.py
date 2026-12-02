@@ -9,7 +9,7 @@ class LineBaseResponse(BaseModel):
     number: str
     name: str
     type: str
-    colour: str
+    color: str
     model_config = {"from_attributes": True}
 
 class LineResponse(LineBaseResponse):
@@ -25,7 +25,7 @@ class CreateLineRequest(BaseModel):
     number: str
     name: str
     type: str
-    colour: str
+    color: str
 
     model_config = {"from_attributes": True}
     model_config = ConfigDict(extra="forbid")

@@ -8,5 +8,5 @@ class Line(Base):
     number = Column(String, index=True, nullable=False, unique=True)
     name = Column(String, index=True, nullable=False)
     type = Column(String, index=True, nullable=False)
-    colour = Column(String, index=True, nullable=False, unique=True)
+    color = Column(String, index=True, nullable=False, unique=True)
 
