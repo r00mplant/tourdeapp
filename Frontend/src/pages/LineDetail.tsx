@@ -17,6 +17,12 @@ function LineDetail() {
 
     }
 
+    interface route {
+        id: number;
+        direction: string;
+        stops?: Stop;
+    }
+
     const [detailledLine, setDetailledLine] = useState<Line | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
 
