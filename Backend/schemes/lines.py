@@ -4,14 +4,18 @@ class lineRouteResponse(BaseModel):
     id: int
     direction: str
 
-class LineResponse(BaseModel):
+class LineBaseResponse(BaseModel):
     id: int
     number: str
     name: str
     type: str
     colour: str
+    model_config = {"from_attributes": True}
+
+class LineResponse(LineBaseResponse):
     routes: list[lineRouteResponse]
     model_config = {"from_attributes": True}
+
 
 class LineListResponse(BaseModel):
     lines: list[LineResponse]

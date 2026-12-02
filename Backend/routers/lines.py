@@ -3,7 +3,7 @@ import fastapi
 from models import Route
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from schemes.errors import ErrorResponse
-from schemes.lines import LineResponse, LineListResponse, CreateLineRequest, lineRouteResponse
+from schemes.lines import LineResponse, LineListResponse, CreateLineRequest, lineRouteResponse, LineBaseResponse
 from sqlalchemy.orm import Session
 from database import get_db
 from models import Line
@@ -19,7 +19,7 @@ router = APIRouter(
 
 security = HTTPBearer(auto_error=False)
 
-@router.get("", response_model=list[LineResponse])
+@router.get("", response_model=list[LineBaseResponse])
 def get_lines(response = fastapi.Response, db: Session = Depends(get_db)):
 
     
@@ -50,7 +50,7 @@ def get_line(line_id: int, response = fastapi.Response, db: Session = Depends(ge
         routes=[lineRouteResponse(id=r.id, direction=r.direction) for r in routes]
     )
 
-@router.post("", response_model=LineResponse | ErrorResponse)
+@router.post("", response_model=LineBaseResponse | ErrorResponse)
 def create_line(line: CreateLineRequest, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     
     line_data = line.model_dump()
@@ -65,9 +65,15 @@ def create_line(line: CreateLineRequest, response = fastapi.Response, db: Sessio
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Database error: {str(e)}")
   
     response.status_code = status.HTTP_201_CREATED
-    return new_line
+    return LineBaseResponse(
+        id=new_line.id,
+        number=new_line.number,
+        name=new_line.name,
+        type=new_line.type,
+        colour=new_line.colour,
+    )
 
-@router.put("/{line_id}", response_model=LineResponse | ErrorResponse)
+@router.put("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
 def update_line(line_id: int, line: CreateLineRequest, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     query = db.query(Line).filter(Line.id == line_id)
 
@@ -83,14 +89,31 @@ def update_line(line_id: int, line: CreateLineRequest, response = fastapi.Respon
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Database error: {str(e)}")
 
     response.status_code = status.HTTP_200_OK
-    return query.first()
+    line = query.first()
+    return LineBaseResponse(
+        id=line.id,
+        number=line.number,
+        name=line.name,
+        type=line.type,
+        colour=line.colour
+    )
 
-@router.delete("/{line_id}", response_model=LineResponse | ErrorResponse)
+@router.delete("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
 def delete_line(line_id: int, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     query = db.query(Line).filter(Line.id == line_id)
 
     if query.count() == 0:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Line not found")
+
+    query2 = db.query(Route).filter(Route.line_id == line_id).all()
+    if query2 != []:
+        try:
+            for route in query2:
+                db.delete(route)
+            db.commit()
+        except Exception as e:
+            db.rollback()
+            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Database error: {str(e)}")
 
     try:
         line_to_delete = query.first()
@@ -101,4 +124,10 @@ def delete_line(line_id: int, response = fastapi.Response, db: Session = Depends
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Database error: {str(e)}")
 
     response.status_code = status.HTTP_200_OK
-    return line_to_delete
+    return LineBaseResponse(
+        id=line_to_delete.id,
+        number=line_to_delete.number,
+        name=line_to_delete.name,
+        type=line_to_delete.type,
+        colour=line_to_delete.colour
+    )

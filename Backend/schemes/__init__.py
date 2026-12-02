@@ -11,5 +11,7 @@ __all__ = ["HealthResponse",
            "StopListResponse",
            "LineResponse",
            "LineListResponse",
-           "LineCreateRequest"
+           "LineCreateRequest",
+           "lineRouteResponse",
+           "LineBaseResponse",
            ]
