@@ -1,0 +1,7 @@
+id,line_id,direction
+1,1,inbound
+2,1,outbound
+3,2,inbound
+4,2,outbound
+5,3,inbound
+6,3,outbound

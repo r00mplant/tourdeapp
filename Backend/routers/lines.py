@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 import fastapi
+from models import Route
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from schemes.errors import ErrorResponse
-from schemes.lines import LineResponse, LineListResponse, CreateLineRequest
+from schemes.lines import LineResponse, LineListResponse, CreateLineRequest, lineRouteResponse
 from sqlalchemy.orm import Session
 from database import get_db
 from models import Line
@@ -32,13 +33,22 @@ def get_lines(response = fastapi.Response, db: Session = Depends(get_db)):
 
 @router.get("/{line_id}", response_model=LineResponse)
 def get_line(line_id: int, response = fastapi.Response, db: Session = Depends(get_db)):
-    query = db.query(Line).filter(Line.id == line_id)
+    line = db.query(Line).filter(Line.id == line_id).first()
 
-    if query.count() == 0:
+    if line is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Line not found")
 
+    routes = db.query(Route).filter(Route.line_id == line_id).all()
+
     response.status_code = status.HTTP_200_OK
-    return query.first()
+    return LineResponse(
+        id=line.id,
+        number=line.number,
+        name=line.name,
+        type=line.type,
+        colour=line.colour,
+        routes=[lineRouteResponse(id=r.id, direction=r.direction) for r in routes]
+    )
 
 @router.post("", response_model=LineResponse | ErrorResponse)
 def create_line(line: CreateLineRequest, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):

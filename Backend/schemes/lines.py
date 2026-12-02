@@ -1,11 +1,16 @@
 from pydantic import BaseModel, ConfigDict
 
+class lineRouteResponse(BaseModel):
+    id: int
+    direction: str
+
 class LineResponse(BaseModel):
     id: int
     number: str
     name: str
     type: str
     colour: str
+    routes: list[lineRouteResponse]
     model_config = {"from_attributes": True}
 
 class LineListResponse(BaseModel):

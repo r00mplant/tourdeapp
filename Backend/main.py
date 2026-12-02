@@ -13,10 +13,10 @@ from sqlalchemy.exc import OperationalError
 import uvicorn
 from database import Base, engine
 from routers import health, teams, stops, lines
-from models import Team, Stop, Line
+from models import Team, Stop, Line, Route
 import csv
 from fastapi.staticfiles import StaticFiles
-from seeds.seed import seed_stops, seed_lines
+from seeds.seed import seed_stops, seed_lines, seed_routes, seed_stops_and_routes
 
 @asynccontextmanager
 async def lifespan(app: fastapi.FastAPI):
@@ -35,6 +35,9 @@ async def lifespan(app: fastapi.FastAPI):
     Base.metadata.create_all(bind=engine)
     seed_stops()
     seed_lines()
+    seed_routes()
+    seed_stops_and_routes()
+
     yield
 
 app = fastapi.FastAPI(
