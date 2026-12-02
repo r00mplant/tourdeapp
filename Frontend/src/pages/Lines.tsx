@@ -10,7 +10,7 @@ function Lines() {
         number: string;
         name: string;
         type: string;
-        colour: string;
+        color: string;
         //detail?: string;
 
         constructor (
@@ -18,14 +18,14 @@ function Lines() {
             number: string,
             name: string,
             type: string,
-            colour: string,
+            color: string,
             //detail?: string;
         ) {
             this.id = id;
             this.number = number;
             this.name = name;
             this.type = type;
-            this.colour = colour;
+            this.color = color;
             //this.detail = deatil;
         }
 
@@ -52,7 +52,7 @@ function Lines() {
                 numLines[i].number,
                 numLines[i].name,
                 numLines[i].type,
-                numLines[i].colour
+                numLines[i].color
             );
 
             newLines.push(newLine);
@@ -97,7 +97,7 @@ function Lines() {
 
                             <div >
                                 <p>Type: {line.type}</p>
-                                <p>Color on the map: {line.colour}</p>
+                                <p>Color on the map: {line.color}</p>
                                 <p>Identification: {line.id}</p>
                                 <br />
                             </div>
