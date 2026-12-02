@@ -13,7 +13,7 @@ function LineDetail() {
         number: string;
         name: string;
         type: string;
-        colour: string;
+        color: string;
 
     }
 
@@ -91,7 +91,7 @@ function LineDetail() {
                                         </p>
 
                                         <p>
-                                            Colour on map: {detailledLine.colour}
+                                            color on map: {detailledLine.color}
                                         </p>
                                     </div>
                                     )
