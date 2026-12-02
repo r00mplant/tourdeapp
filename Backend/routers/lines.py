@@ -20,7 +20,7 @@ router = APIRouter(
 security = HTTPBearer(auto_error=False)
 
 @router.get("", response_model=list[LineBaseResponse])
-def get_lines(response = fastapi.Response, db: Session = Depends(get_db)):
+def get_lines(response : fastapi.Response, db: Session = Depends(get_db)):
 
     
     query = db.query(Line)
@@ -51,7 +51,7 @@ def get_line(line_id: int, response = fastapi.Response, db: Session = Depends(ge
     )
 
 @router.post("", response_model=LineBaseResponse | ErrorResponse)
-def create_line(line: CreateLineRequest, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
+def create_line(line: CreateLineRequest, response : fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     
     line_data = line.model_dump()
     new_line = Line(**line_data)
@@ -82,7 +82,7 @@ def create_line(line: CreateLineRequest, response = fastapi.Response, db: Sessio
     )
 
 @router.put("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
-def update_line(line_id: int, line: CreateLineRequest, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
+def update_line(line_id: int, line: CreateLineRequest, response : fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     query = db.query(Line).filter(Line.id == line_id)
 
     if query.count() == 0:
@@ -107,7 +107,7 @@ def update_line(line_id: int, line: CreateLineRequest, response = fastapi.Respon
     )
 
 @router.delete("/{line_id}", response_model=LineBaseResponse | ErrorResponse)
-def delete_line(line_id: int, response = fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
+def delete_line(line_id: int, response : fastapi.Response, db: Session = Depends(get_db), admin: bool = Depends(require_admin)):
     query = db.query(Line).filter(Line.id == line_id)
 
     if query.count() == 0:
