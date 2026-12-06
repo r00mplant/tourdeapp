@@ -29,4 +29,10 @@ class CreateLineRequest(BaseModel):
 
     model_config = {"from_attributes": True}
     model_config = ConfigDict(extra="forbid")
+
+class RouteStopResponse(BaseModel):
+    Stop_id: int
+    position: int
+    model_config = {"from_attributes": True}
+    model_config = ConfigDict(extra="forbid")
     

@@ -1,5 +1,6 @@
 import csv
 from pathlib import Path
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 from database import engine
 from models import Team, Stop, Line, Route
@@ -61,20 +62,19 @@ def seed_routes(db: Session = Session(bind=engine)):
             db.commit()
 
 def seed_stops_and_routes(db: Session = Session(bind=engine)):
-    if not db.query(Stop).first() or not db.query(Route).first():
-        csv_path = Path(__file__).parent / "stops_and_routes.csv"
-        with open(csv_path, newline="", encoding="utf-8") as csvfile:
-            reader = csv.DictReader(csvfile)
-            stops_and_routes = []
-            for row in reader:
-                stops_and_routes.append({
-                    "route_id": int(row["route_id"]),
-                    "stop_id": int(row["stop_id"]),
-                    "position": int(row["position"]),
-                })
-            for sar in stops_and_routes:
-                db.execute(
-                    "INSERT INTO stops_routes (route_id, stop_id, position) VALUES (:route_id, :stop_id, :position)",
-                    sar
-                )
-            db.commit()
+    csv_path = Path(__file__).parent / "stops_and_routes.csv"
+    with open(csv_path, newline="", encoding="utf-8") as csvfile:
+        reader = csv.DictReader(csvfile)
+        stops_and_routes = []
+        for row in reader:
+            stops_and_routes.append({
+                "route_id": int(row["route_id"]),
+                "stop_id": int(row["stop_id"]),
+                "position": int(row["position"]),
+            })
+        for sar in stops_and_routes:
+            db.execute(
+                text("INSERT INTO route_stop_association (route_id, stop_id, position) VALUES (:route_id, :stop_id, :position)"),
+                sar
+            )
+        db.commit()
