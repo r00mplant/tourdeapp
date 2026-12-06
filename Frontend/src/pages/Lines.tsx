@@ -80,7 +80,7 @@ function Lines() {
                     lines.map((line) => (
                         <GlassCard 
                         key={line.id}
-                        className="gap-2"
+                        className="gap-y-2"
                         onClick={() => (
                             navigateTo(`/lines/${line.id}`)
                         )}
@@ -99,7 +99,6 @@ function Lines() {
 
                             <div >
                                 <p>Type: {line.type}</p>
-                                <p>Color on the map: {line.color}</p>
                                 <p>Identification: {line.id}</p>
                                 <br />
                             </div>
