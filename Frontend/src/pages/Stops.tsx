@@ -7,34 +7,35 @@ import { Field, FieldControl, FieldDescription, FieldLabel } from "../components
 //import {} from "@glinui/ui"
 import { ArrowRightIcon } from "@phosphor-icons/react"
 
-function Stops() {
+export class Stop {
+    id: number;
+    name: string;
+    wheelchair_accessible: boolean
+    has_shelter: boolean
+    has_ticket_machine: boolean
+    image_url?: string
 
-    class Stop {
-        id: number;
-        name: string;
-        wheelchair_accessible: boolean
-        has_shelter: boolean
-        has_ticket_machine: boolean
+    constructor (
+        id:number,
+        name: string,
+        wheelchair_accessible: boolean,
+        has_shelter: boolean,
+        has_ticket_machine: boolean,
         image_url?: string
 
-        constructor (
-            id:number,
-            name: string,
-            wheelchair_accessible: boolean,
-            has_shelter: boolean,
-            has_ticket_machine: boolean,
-            image_url?: string
-
-        ) {
-            this.id = id;
-            this.name = name;
-           
-            this.wheelchair_accessible = wheelchair_accessible;
-            this.has_shelter = has_shelter;
-            this.has_ticket_machine = has_ticket_machine;
-            this.image_url = image_url        
-        }
+    ) {
+        this.id = id;
+        this.name = name;       
+        this.wheelchair_accessible = wheelchair_accessible;
+        this.has_shelter = has_shelter;
+        this.has_ticket_machine = has_ticket_machine;
+        this.image_url = image_url        
     }
+}
+
+function Stops() {
+
+    
 
     const [stops, setStops] = useState<Stop[]>([]);
 

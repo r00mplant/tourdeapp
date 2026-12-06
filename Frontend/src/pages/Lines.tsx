@@ -78,7 +78,9 @@ function Lines() {
             </h1>
                 {
                     lines.map((line) => (
-                        <GlassCard key={line.id}
+                        <GlassCard 
+                        key={line.id}
+                        className="gap-2"
                         onClick={() => (
                             navigateTo(`/lines/${line.id}`)
                         )}

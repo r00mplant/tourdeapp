@@ -1,0 +1,12 @@
+import { Stop } from "../Stops";
+
+export default function Route() {
+    interface route {
+        id: number;
+        Stop_id: number;
+        position: number;
+    }
+
+    
+
+}
