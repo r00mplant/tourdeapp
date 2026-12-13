@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+.lines-head {
+    @apply
+    w-auto
+    max-w-72
+    mx-auto
+}

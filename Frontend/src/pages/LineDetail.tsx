@@ -2,7 +2,7 @@ import { useNavigate, useNavigationType, useParams } from "react-router-dom";
 import './Lines';
 import './LineDetail.css'
 import { useEffect, useState } from "react";
-import { Button, GlassCard } from "@glinui/ui";
+import { Button, GlassCard, } from "@glinui/ui";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 
 type Line ={
@@ -263,18 +263,24 @@ const selectedRoute = detailledLine?.routes.find(
                                     ? ( <p>No stops on this route </p>)
                                     : (
                                         <ol className="stop-list">
-                                            {stops.map((stop, index) => (
-                                                <li key={stop.id} className="stop-item">
+                                            {stops.map((stop, stopNmbr) => (
+                                                <li key={stop.id} className="stop-itemList">
+                                                    <div className="stop-item">
+                                                        <span className="stop-name">
+                                                            {stop.name}
+                                                        </span>
+
                                                     <Button
-                                                    variant="liquid"
+                                                    variant="outline"
                                                     className="stop-link"
                                                     onClick={() => {
                                                         navigateTo(`/stops/${stop.id}`);
                                                     }}
                                                     >
                                                         <span className="stop-position">
-                                                            {index + 1}
+                                                            {stopNmbr + 1}
                                                         </span>
+                                                         
 
                                                         <span className="stop-name">
                                                             {stop.name}
@@ -284,6 +290,9 @@ const selectedRoute = detailledLine?.routes.find(
                                                             <ArrowRightIcon weight="bold" />
                                                         </span>
                                                     </Button>
+
+                                                    </div>
+                                                    
                                                 </li>
                                             ))}
                                         </ol>

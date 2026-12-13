@@ -13,7 +13,8 @@
 
 .fieldLabelDescriptionContainer {
     @apply
-    grid 
-    flex-auto 
-    gap-0.5 
+    flex
+    flex-col
+    gap-1
+    min-w-0
 }

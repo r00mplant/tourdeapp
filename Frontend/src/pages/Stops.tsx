@@ -33,13 +33,37 @@ export class Stop {
     }
 }
 
+type LineRoute = {
+    id: number;
+    direction: string;
+};
+
+type LineSummary = {
+    id: number;
+    number: string;
+    name: string;
+    color: string;
+}
+
+type Line = LineSummary & {
+    routes: LineRoute[];
+}
+
+type RouteStop = {
+    Stop_id: number;
+    position: number;
+
+}
+
 function Stops() {
 
     
 
     const [stops, setStops] = useState<Stop[]>([]);
 
-        async function listStops() {
+    const [stopLines, setStopLines] = useState<Record<number, Line[]>>({});
+
+    async function listStops() {
         let stopId : number = 1
 
         const responseToNumOfStops = await fetch("./api/v1/stops")
@@ -72,8 +96,76 @@ function Stops() {
         
     }
 
+    async function loadStopLines() {
+        try{
+            const linesResponse = await fetch("/api/v1/lines")
+
+            if (!linesResponse.ok) {
+                console.error("could not load lines")
+                throw new Error("Could not load lines")
+            }
+
+            const lines: LineSummary[] = await linesResponse.json();
+
+            const detailedLines: Line[] = await Promise.all(
+                lines.map(async (line) => {
+                    const responseToLines = await fetch(`/api/v1/lines/${line.id}`)
+
+                    if (!responseToLines.ok) {
+                        throw new Error(`Could not load line ${line.id}`)
+                    }
+
+                    return await responseToLines.json()
+                })
+            )
+
+            const routeResult = await Promise.all(
+                detailedLines.flatMap((line) =>
+                line.routes.map(async (route) => {
+                    const responseToRoutes = await fetch(`/api/v1/lines/routes/${route.id}`)
+
+                    if (!responseToRoutes.ok) {
+                        throw new Error(`Could not load route ${route.id}`)
+                    }
+
+                    const routeStops: RouteStop[] = await responseToRoutes.json();
+
+                    return {
+                        line,
+                        routeStops
+                    }
+                }))
+            )
+
+            const mapping: Record<number, Line[]> = {};
+
+            for (const result of routeResult) {
+                for (const routeStop of result.routeStops) {
+                    const stopId = routeStop.Stop_id;
+
+                    if (!mapping[stopId]) {
+                        mapping[stopId] = []
+                    }
+                    const alreadyAssigned = mapping[stopId].some(
+                        (line) => line.id === result.line.id
+                    )
+
+                    if (!alreadyAssigned) {
+                        mapping[stopId].push(result.line)
+                    }
+                }
+            }
+
+            setStopLines(mapping)
+        } catch (error) {
+            console.error("Error loading stop line assignments: ", error )
+        }
+        
+    }
+
     useEffect(() => {
         listStops()
+        loadStopLines()
     }, []);
 
     
@@ -169,19 +261,21 @@ function Stops() {
                 Stops: 
             </h1>
 
-            <div>
+            <div
+            className="w-full px-4 sm:px-6 lg:px-8"
+            >
                 <Card
                 variant="glass"
-                className="max-w-full items-center"
+                className="mx-auto w-full max-w-3x1"
                 >
                     <CardHeader>
                         <CardTitle> Search </CardTitle>
                         <CardDescription> Search for Stops </CardDescription>
                     </CardHeader>
 
-                    <CardContent className="divide-y divide-border/50">
+                    <CardContent className="w-full px-5 sm:px-8 divide-y divide-border/50">
 
-                        <Field orientation="responsive" className="py-3.5 first:pt-0">
+                        <Field orientation="responsive" className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 py-4">
                             <div className="fieldLabelDescriptionContainer">
                                 <FieldLabel> 
                                     Search Bar
@@ -195,6 +289,7 @@ function Stops() {
                                 className="grid gap-3"
                                 >
                                 <Input 
+                                className="w-full"
                                     value={searchStopName}
                                     variant="liquid"
                                     onChange={(event) => setSearchStopName(event.target.value)}
@@ -351,133 +446,7 @@ function Stops() {
                 </Card>
             </div>
 
-            {
-                /*
             
-            <div className="max-w-full">   
-                <TextField 
-                    label="Search for Stops"
-                    value={searchStopName}
-                    variant="outlined"
-                    id="outlined-basics"
-                    onChange={(event) => setSearchStopName(event.target.value)} 
-                />
-                <div>
-                    <Button
-                    className="searchButton"
-                    variant="glass"
-                    onClick={() => (
-                    searchStops()
-                    )}
-                    >
-                        Search
-
-                    </Button>
-                </div>
-                
-                <div>
-                    <Button
-                    variant="ghost"
-                    className="searchButton"
-                        onClick={() => (
-                        clearSearch()
-                    )}
-                    >
-                        clear Search
-
-                    </Button>
-                </div>
-                
-
-                
-            
-            <div className="selection_field">
-                <FormControl>
-                    <InputLabel> Shelter </InputLabel>
-
-                    <Select 
-                    value={has_shelter === undefined
-                        ? ""
-                        : String(has_shelter)
-                    }
-                    label="Has shelter"
-                    onChange={(event) => {
-                        const value = event.target.value;
-
-                        setHasShelter(
-                            value === ""
-                            ? undefined
-                            : value === "true"
-                        );
-                    }}
-                    >
-                        <MenuItem value=""> -- </MenuItem> 
-                        <MenuItem value="true"> available </MenuItem>
-                        <MenuItem value="false"> not available </MenuItem>
-                    </Select>
-
-
-
-                </FormControl>
-             
-                <FormControl>
-                    <InputLabel> Wheelchair </InputLabel>
-
-                    <Select 
-                    value={wheelchair_accessible === undefined
-                        ? ""
-                        : String(wheelchair_accessible)
-                    }
-                    label="Has Shelter"
-                    onChange={(event) => {
-                        const value = event.target.value;
-
-                        setWheelchairAccessible(
-                            value === ""
-                            ? undefined
-                            : value === "true"
-                        );
-                    }}
-                    >
-                        <MenuItem value=""> -- </MenuItem> 
-                        <MenuItem value="true"> accessible </MenuItem>
-                        <MenuItem value="false"> not accessible </MenuItem>
-                    </Select>
-
-
-
-                </FormControl>
-            
-                <FormControl>
-                    <InputLabel> Ticket machine </InputLabel>
-
-                    <Select 
-                    value={ticket_machine_available === undefined
-                        ? ""
-                        : String(ticket_machine_available)
-                    }
-                    label="Has Shelter"
-                    onChange={(event) => {
-                        const value = event.target.value;
-
-                        setTicketmachineAvailable(
-                            value === ""
-                            ? undefined
-                            : value === "true"
-                        );
-                    }}
-                    >
-                        <MenuItem value=""> -- </MenuItem> 
-                        <MenuItem value="true"> available </MenuItem>
-                        <MenuItem value="false"> not available </MenuItem>
-                    </Select>
-
-
-
-                </FormControl>
-            </div>
-        </div> 
-        */ }
 
         {
             stops.length === 0
@@ -508,6 +477,41 @@ function Stops() {
                         <h2>
                             {stop.name}
                         </h2>
+                        <div
+                        className="flex flex-wrap gap-2 my-3"
+                        >
+                            {
+                                (stopLines[stop.id] ?? []).map((line) => (
+                                    <div
+                                    className="mx-auto"
+                                    >
+                                        <div
+                                        key={line.id}
+                                        >
+                                            <p>
+                                                This stop is located at: <br />
+                                                {line.number}
+                                            </p>
+                                            <Button
+                                        className="px-5 py-6 rounded-md font-semibold hover:brightness-110 transition"
+                                        style={{
+                                            backgroundColor: line.color,
+                                            color: "#1a1a1a"
+                                        }}
+                                        onClick={() => navigateTo(`/lines/${line.id}`)}
+                                        variant="default"
+                                        >
+
+                                            To {line.number}
+
+                                        </Button>
+                                        </div>  
+                                    </div>
+                                    
+                                ))
+                            }
+
+                        </div>
                         <div>
                             {
                                 stop.wheelchair_accessible
