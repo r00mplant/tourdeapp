@@ -2,6 +2,7 @@
 @import "@glinui/tokens/theme.css";
 
 @source "../node_modules/@glinui/ui/dist";
+@source "../node_modules/@glinui/ui/";
 
 
 @font-face {

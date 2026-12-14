@@ -458,8 +458,12 @@ function Stops() {
                 
 
             : stops.map((stop) => (
-                <div key={stop.id}
-                className={`flex grid-cols-1 md:grid-cols-2 items-center w-full `} /*${
+                <Card 
+                key={stop.id}
+                variant="soft"
+                className={`stop-card`} /*${
+                    flex grid-cols-1 md:grid-cols-2 items-center w-full
+
                     stop.id % 2 === 0
                     ? "flex-row-reverse text-right"
                     : "flex-row text-left"
@@ -544,7 +548,7 @@ function Stops() {
                             </Button>
                         </div>
                     </div>    
-                </div>
+                </Card>
             ))
         }    
         
