@@ -478,35 +478,31 @@ function Stops() {
                             {stop.name}
                         </h2>
                         <div
-                        className="flex flex-wrap gap-2 my-3"
+                        className="stop-lines"
                         >
+                            
+                            <h3
+                            className="stop-linesTitle"
+                            >
+                                Lines serving this stop: 
+                            </h3>
+                            
+                            
                             {
                                 (stopLines[stop.id] ?? []).map((line) => (
-                                    <div
-                                    className="mx-auto"
+                                    <span
+                                    key={line.id}
+                                    className="stop-lineBadage"
+                                    style={{
+                                        backgroundColor: line.color
+                                    }}
                                     >
-                                        <div
-                                        key={line.id}
-                                        >
-                                            <p>
-                                                This stop is located at: <br />
-                                                {line.number}
-                                            </p>
-                                            <Button
-                                        className="px-5 py-6 rounded-md font-semibold hover:brightness-110 transition"
-                                        style={{
-                                            backgroundColor: line.color,
-                                            color: "#1a1a1a"
-                                        }}
-                                        onClick={() => navigateTo(`/lines/${line.id}`)}
-                                        variant="default"
-                                        >
+                                        {line.number}
 
-                                            To {line.number}
-
-                                        </Button>
-                                        </div>  
-                                    </div>
+                                    </span>
+                                    
+                                           
+                                        
                                     
                                 ))
                             }

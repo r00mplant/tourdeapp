@@ -18,3 +18,32 @@
     gap-1
     min-w-0
 }
+
+.stop-lines {
+    @apply
+    flex
+    flex-wrap
+    items-center
+    gap-2
+    mt-3
+}
+
+.stop-linesTitle {
+    font-size: 1rem;
+    font-weight: normal;
+    @apply
+    m-0
+}
+
+.stop-lineBadage {
+    font-size: 0.8rem ;
+    @apply
+    inline-flex
+    items-center
+    justify-center
+    min-w-6
+    p-2
+    rounded-md
+    text-white
+    font-bold
+}
