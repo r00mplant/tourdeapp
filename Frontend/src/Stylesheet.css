@@ -240,7 +240,7 @@
     
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
         font-family: 'Dosis', sans-serif;
         font-weight: 500;
         color: var(--text-heading);
@@ -248,21 +248,65 @@ h1, h2, h3, h4 {
 
     h1 {
         font-size: 56px;
-        margin: 32px 0;
-        @media (max-width: 1024px) {
-            font-size: 36px;
-            margin: 20px 0;
-        }
+        line-height: 110%;
+        margin: 32px 0;        
 }
     h2 {
-        font-size: 24px;
+        font-size: 43px;
         line-height: 118%;
         letter-spacing: -0.24px;
         margin: 0 0 8px;
-        @media (max-width: 1024px) {
-            font-size: 20px;
-        }
 }
+    h3 {
+        font-size: 32px;
+        line-height: 115%;
+        margin: 0 0 8px;
+    }
+
+    h4 {
+        font-size: 26px;
+        line-height: 120%;
+        margin: 0 0 6px;
+    }
+
+    h5 {
+        font-size: 22px;
+        line-height: 125%;
+        margin: 0 0 6px;
+    }
+
+    h6 {
+        font-size: 18px;
+        line-height: 130%;
+        margin: 0 0 4px;
+    }
+
+    @media (max-width: 1024px) {
+        h1 {
+            font-size: 36px;
+            margin: 20px 0;
+        }
+
+        h2 {
+            font-size: 30px;
+        }
+
+        h3 {
+            font-size: 26px;
+        }
+
+        h4 {
+            font-size: 22px;
+        }
+
+        h5 {
+            font-size: 19px;
+        }
+
+        h6 {
+            font-size: 16px;
+        }
+    }
 
 .topNavBar {
     @apply

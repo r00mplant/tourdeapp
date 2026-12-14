@@ -460,7 +460,7 @@ function Stops() {
             : stops.map((stop) => (
                 <Card 
                 key={stop.id}
-                variant="soft"
+                variant="glass"
                 className={`stop-card`} /*${
                     flex grid-cols-1 md:grid-cols-2 items-center w-full
 
@@ -469,19 +469,31 @@ function Stops() {
                     : "flex-row text-left"
                 }*/
                 >
-                    {
-                        stop.image_url 
-                        ? <div><img src={stop.image_url} className="scale-80 hover:cursor-pointer" onClick={() => (
-                            navigateTo(`./${stop.id}`)
-                        )}/></div>
-                        :   <div> <p> no Image </p> </div>
-                    } 
-
-                    <div className="tg w-full">
-                        <h2>
-                            {stop.name}
-                        </h2>
+                    <div
+                    className="stop-cardLayout">
                         <div
+                        className="stop-imageContainer">
+                        {
+                            stop.image_url 
+                            ? <div>
+                                <img src={stop.image_url}
+                                alt={stop.name} 
+                                className="stop-image" 
+                                onClick={() => (
+                                navigateTo(`./${stop.id}`)
+                                )}/>
+                            </div>
+                            :   <div className="noStop-image"> <p> no Image </p> </div>
+                        }
+                        </div>
+
+                        <div
+                        className="stop-information">
+                            <h2>
+                                {stop.name}
+                            </h2>
+
+                            <div
                         className="stop-lines"
                         >
                             
@@ -511,8 +523,13 @@ function Stops() {
                                 ))
                             }
 
+                        </div>                            
+
                         </div>
-                        <div>
+
+                        <div
+                        className="stop-properties">
+                            <div>
                             {
                                 stop.wheelchair_accessible
                                 ? <p>Accessible with wheelchair</p>
@@ -547,7 +564,8 @@ function Stops() {
                                 Visit the Stop!
                             </Button>
                         </div>
-                    </div>    
+                        </div>
+                    </div>
                 </Card>
             ))
         }    

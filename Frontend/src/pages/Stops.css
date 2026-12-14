@@ -29,25 +29,95 @@
 }
 
 .stop-linesTitle {
-    font-size: 1rem;
-    font-weight: normal;
     @apply
     m-0
-}
-
-.stop-lineBadage {
-    font-size: 0.8rem ;
-    @apply
-    inline-flex
-    items-center
-    justify-center
-    min-w-6
-    p-2
-    rounded-md
-    text-white
-    font-bold
+    text-base
+    font-normal
 }
 
 .stop-card {
-    
+    @apply
+    mx-auto
+    my-6
+    w-full
+    max-w-300
+}
+
+.stop-cardLayout {
+    @apply
+    grid
+    grid-cols-1
+    items-center
+    gap-8
+    p-4
+    md:grid-cols-[1.1fr_1fr]
+}
+
+.stop-imageContainer {
+    @apply
+    h-62.5
+    w-full
+    md:h-87.5
+}
+
+.stop-image {
+    @apply
+    h-full
+    w-full
+    cursor-pointer
+    rounded-xl
+    object-cover
+}
+
+.noStop-image {
+    @apply
+    flex
+    h-full
+    w-full
+    items-center
+    justify-center
+}
+
+.stop-information {
+    @apply
+    flex
+    flex-col
+    items-center
+    gap-6
+    text-center
+}
+
+.stop-lines {
+    @apply
+    flex
+    flex-col
+    items-center
+    gap-2.5
+}
+
+.stop-lineBadage {
+    @apply
+    inline-flex
+    min-w-6.5
+    items-center
+    justify-center
+    rounded-[3px]
+    px-2
+    py-0.5
+    text-[0.85rem]
+    font-bold
+    text-white
+}
+
+.stop-properties {
+    @apply
+    flex
+    flex-col
+    gap-2
+    text-white
+}
+
+.stop-properties p {
+    @apply
+    m-0
 }

@@ -4,6 +4,38 @@ import "./Stops"
 import "./StopDetail.css"
 import { Button } from "@glinui/ui";
 
+type LineRoute = {
+    id: number;
+    direction: string;
+};
+
+type LineSummary = {
+    id: number;
+    number: string;
+    name: string;
+    color: string;
+}
+
+type Line = LineSummary & {
+    routes: LineRoute[];
+}
+
+type RouteStop = {
+    Stop_id: number;
+    position: number;
+
+}
+
+type Stop = {
+    id: number;
+    name: string;
+    wheelchair_accessible: boolean;
+    has_shelter: boolean;
+    has_ticket_machine: boolean;
+    image_url?: string;
+
+}
+
 
 function StopDetail() {
     const { stop_id } = useParams<{ stop_id: string}>();
@@ -11,6 +43,8 @@ function StopDetail() {
 
     const [detailledStop, setDetailledStop] = useState<Stop | null>(null);
     const  [serverError, setServerError] = useState<string | null> (null)
+
+    const [stopLines, setStopLines] = useState<Record<number, Line[]>>({});
 
     interface Stop {
         id: number;
@@ -20,8 +54,6 @@ function StopDetail() {
         has_ticket_machine: boolean;
         image_url?: string;
     } 
-
-    useEffect(() => {
         async function getStopByNumber() {
             try {
                 const responseToStop = await fetch(`/api/v1/stops/${stopId}`)
@@ -50,16 +82,82 @@ function StopDetail() {
                 throw error
                     
             }
-        
-
-
-
-            
-
         }
+
+        async function loadStopLines() {
+        try{
+            const linesResponse = await fetch("/api/v1/lines")
+
+            if (!linesResponse.ok) {
+                console.error("could not load lines")
+                throw new Error("Could not load lines")
+            }
+
+            const lines: LineSummary[] = await linesResponse.json();
+
+            const detailedLines: Line[] = await Promise.all(
+                lines.map(async (line) => {
+                    const responseToLines = await fetch(`/api/v1/lines/${line.id}`)
+
+                    if (!responseToLines.ok) {
+                        throw new Error(`Could not load line ${line.id}`)
+                    }
+
+                    return await responseToLines.json()
+                })
+            )
+
+            const routeResult = await Promise.all(
+                detailedLines.flatMap((line) =>
+                line.routes.map(async (route) => {
+                    const responseToRoutes = await fetch(`/api/v1/lines/routes/${route.id}`)
+
+                    if (!responseToRoutes.ok) {
+                        throw new Error(`Could not load route ${route.id}`)
+                    }
+
+                    const routeStops: RouteStop[] = await responseToRoutes.json();
+
+                    return {
+                        line,
+                        routeStops
+                    }
+                }))
+            )
+
+            const mapping: Record<number, Line[]> = {};
+
+            for (const result of routeResult) {
+                for (const routeStop of result.routeStops) {
+                    const stopId = routeStop.Stop_id;
+
+                    if (!mapping[stopId]) {
+                        mapping[stopId] = []
+                    }
+                    const alreadyAssigned = mapping[stopId].some(
+                        (line) => line.id === result.line.id
+                    )
+
+                    if (!alreadyAssigned) {
+                        mapping[stopId].push(result.line)
+                    }
+                }
+            }
+
+            setStopLines(mapping)
+        } catch (error) {
+            console.error("Error loading stop line assignments: ", error )
+        }
+        
+    }
+
+    useEffect(() => {
+        getStopByNumber()
+        loadStopLines()
+
+    },[stopId]);
     
-    getStopByNumber()
-    }, [stopId]) ;
+    
 
     const navigateTo = useNavigate()
 
@@ -77,7 +175,7 @@ function StopDetail() {
                     </h2>
                     {
                         detailledStop.image_url
-                        ? <div><img src={detailledStop.image_url} className="w-1/2 h-auto block mx-auto" alt="" /></div>
+                        ? <div><img src={detailledStop.image_url} className="h-80 block mx-auto" alt="" /></div>
                         : <div> <p>Stop has no image</p> </div>
                     }
 
@@ -117,6 +215,40 @@ function StopDetail() {
                             ? <p>And it is accessible with a wheelchair</p>
                             : <p>But it is not accessible with a wheelchair</p>
                         }
+                        
+                        <h3>Lines serving this Stop: </h3>
+                        {
+                            
+                            
+                                (stopLines[detailledStop.id] ?? []).map((line) => (
+                                    <div
+                                    className="stop-lineLinkButton"
+                                    key={line.id}
+                                    
+                                    >
+                                        <Button
+                                        className="stop-lineLink"
+                                        onClick={() => {
+                                            navigateTo(`/lines/${line.id}`)
+                                        }}
+                                        style={{
+                                        backgroundColor: line.color,
+                                        color: "'ffffff"
+                                    }}
+                                        >
+                                            {line.number}
+                                        </Button>
+                                    </div>
+
+                                    
+
+                                    
+                                           
+                                        
+                                    
+                                ))
+                            }
+                            
                     </div>)
                     }
                 </div>
