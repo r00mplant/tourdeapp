@@ -40,7 +40,7 @@
     mx-auto
     my-6
     w-full
-    max-w-300
+    max-w-200
 }
 
 .stop-cardLayout {
@@ -48,14 +48,14 @@
     grid
     grid-cols-1
     items-center
-    gap-8
-    p-4
+    gap-4
+    p-2
     md:grid-cols-[1.1fr_1fr]
 }
 
 .stop-imageContainer {
     @apply
-    h-62.5
+    h-50
     w-full
     md:h-87.5
 }
@@ -107,6 +107,7 @@
     text-[0.85rem]
     font-bold
     text-white
+    hover:cursor-pointer
 }
 
 .stop-properties {

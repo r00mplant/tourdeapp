@@ -512,6 +512,9 @@ function Stops() {
                                     style={{
                                         backgroundColor: line.color
                                     }}
+                                    onClick={() => {
+                                        navigateTo(`/lines/${line.id}`)
+                                    }}
                                     >
                                         {line.number}
 

@@ -262,9 +262,15 @@ const selectedRoute = detailledLine?.routes.find(
                                 : stops.length === 0 
                                     ? ( <p>No stops on this route </p>)
                                     : (
-                                        <ol className="stop-list">
+                                        <ol className="line-stops"
+                                        style={{
+                                            "--line-color" : detailledLine.color
+                                        } as React.CSSProperties }>
+
                                             {stops.map((stop, stopNmbr) => (
-                                                <li key={stop.id} className="stop-itemList">
+                                                <li key={stop.id} className="line-stop">
+                                                    <span className="line-stopMarker" />
+                                                        
                                                     <div className="stop-item">
                                                         <span className="stop-name">
                                                             {stop.name}

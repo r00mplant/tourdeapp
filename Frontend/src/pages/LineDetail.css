@@ -6,3 +6,50 @@
     max-w-72
     mx-auto
 }
+
+.line-stops {
+    background: var(--line-color);
+    @apply
+    list-none
+    p-0
+    m-0
+
+    relative
+}
+
+.line-stop {
+    grid-template-columns: 32px 1fr;
+    @apply
+    grid
+    items-center
+    min-h-16
+    relative
+}
+
+.line-stop::before {
+    content: "";
+    @apply
+    absolute
+    left-3.5
+    top-0
+    bottom-0
+    w-1.5
+    bg-[--line-color]
+}
+
+.line-stopMarker {
+    border: 3px solid var(--line-color);
+    @apply
+    w-3.5
+    h-3.5
+    rounded-[50%]
+    bg-white
+    border
+    z-1
+    justify-self-center
+}
+
+.stop-item {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line-color);
+}
