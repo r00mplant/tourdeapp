@@ -325,7 +325,7 @@ useEffect(() => {
                                                         </span>                                                   
 
                                                     <Button
-                                                    variant="outline"
+                                                    variant="glass"
                                                     className="stop-link"
                                                     onClick={() => {
                                                         navigateTo(`/stops/${stop.id}`);
