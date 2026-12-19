@@ -20,6 +20,7 @@
     w-auto
     max-w-72
     mx-auto
+    mt-2.5
 }
 
 .line-stops {
@@ -76,6 +77,8 @@
 .back-button-LineDetail {
     padding-top: 5px;
     align-content: start;
+    @apply
+    hover:cursor-pointer
 }
 
 .back-button-Text {
@@ -147,4 +150,14 @@
     mr-10 
     mt-5 
     mb-5
+}
+
+.loading-Stop {
+    @apply
+    mx-auto
+    w-md
+    h-10
+    rounded-full
+    m-2.5
+    mt-1
 }

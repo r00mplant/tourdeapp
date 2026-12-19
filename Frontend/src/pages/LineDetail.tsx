@@ -327,7 +327,27 @@ useEffect(() => {
 
                         {
                             loadingStops 
-                            ? ( <p> Loading Stops...</p>)
+                            ? ( 
+                            <div 
+                            className="loading-cover"
+                            >
+                                <p
+                                className="p-5"
+                                > Loading Stops...</p>
+
+                                <Card
+                                className="loading-Card mx-auto w-auto h-auto"
+                                >
+                                    <Skeleton className="loading-Stop" />
+                                    <Skeleton className="loading-Stop" />
+                                    <Skeleton className="loading-Stop" />
+                                    <Skeleton className="loading-Stop" />
+                                    <Skeleton className="loading-Stop" />
+
+                                </Card>
+                            </div>
+                            
+                            )
                             : serverError 
                                 ? (<p>{serverError}</p>)
                                 : stops.length === 0 
@@ -348,15 +368,16 @@ useEffect(() => {
                                                         </span>
                                                         <span className="stop-name">
                                                             {stop.name}
-                                                        </span>                                                   
-
-                                                    <Button
-                                                    variant="glass"
-                                                    className="stop-link"
-                                                    onClick={() => {
-                                                        navigateTo(`/stops/${stop.id}`);
-                                                    }}
-                                                    >
+                                                        </span>  
+                                                        <div 
+                                                        className="flex object-right">
+                                                        <Button
+                                                            variant="glass"
+                                                            className="stop-link"
+                                                            onClick={() => {
+                                                            navigateTo(`/stops/${stop.id}`);
+                                                            }}
+                                                            >
                                                         <span className="stop-name">
                                                             {stop.name}
                                                         </span>
@@ -365,6 +386,10 @@ useEffect(() => {
                                                             <ArrowRightIcon weight="bold" />
                                                         </span>
                                                     </Button>
+                                                            
+                                                    </div>                                                 
+
+                                                    
 
                                                     </div>
                                                     
