@@ -91,6 +91,7 @@
     justify-items-center
     grid-cols-1 
     mx-auto
+    hover:cursor-pointer
 }
 
 

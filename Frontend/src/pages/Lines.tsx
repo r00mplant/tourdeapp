@@ -2,6 +2,7 @@ import { GlassCard } from "@glinui/ui";
 import { svgIconClasses, useScrollTrigger } from "@mui/material";
 import { useEffect, useState, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Lines.css"
 
 function Lines() {
 
@@ -72,18 +73,24 @@ function Lines() {
 
     return (
         <>
-        <div>
+        <div className="lines">
             <h1>
                 Lines on the Thing differrent Academy campus
             </h1>
+            <div
+            className="listed-Lines"
+            >
                 {
                     lines.map((line) => (
                         <GlassCard 
                         key={line.id}
-                        className="gap-y-2"
+                        className="gap-y-2 hover:cursor-pointer"
                         onClick={() => (
                             navigateTo(`/lines/${line.id}`)
                         )}
+                        style={{
+                            "--line-color" : line.color
+                        } as React.CSSProperties }
                         >
                             <div
                             className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
@@ -91,13 +98,15 @@ function Lines() {
                                 <h2 className="font-bold">
                                     {line.name}
                                 </h2>
-                                <span> 
+                                <span
+                                className="line-Number"
+                                > 
                                     {line.number}
                                 </span>
                                 <br />
                             </div>
 
-                            <div >
+                            <div className="line-Card-details">
                                 <p>Type: {line.type}</p>
                                 <p>Identification: {line.id}</p>
                                 <br />
@@ -106,8 +115,9 @@ function Lines() {
                         </GlassCard>
                         
                     ))
-                }          
-            
+                }
+
+            </div>     
             <div>
                 {
                     lines.length === 0

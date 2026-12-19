@@ -1,7 +1,7 @@
 import { useNavigate, useNavigationType, useParams } from "react-router-dom";
 import './Lines';
 import './LineDetail.css'
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button, GlassCard, } from "@glinui/ui";
 import { ArrowRightIcon, ArrowLeftIcon } from "@phosphor-icons/react";
 
@@ -46,6 +46,10 @@ function LineDetail() {
     const [serverError, setServerError] = useState<string | null>(null);
     const [loadingLine, setLoadingLine] = useState(true);
     const [loadingStops, setLoadingStops] = useState(false);
+    const [maxPosStops, setMaxPosStops] = useState<Stop | null>(null);
+    const [firstStop, setFirstStop] = useState<string> ("");
+    const [lastStop, setLastStop] = useState<string> ("");
+
 
     const navigateTo = useNavigate()
 
@@ -186,9 +190,21 @@ function LineDetail() {
 
 }, [selectedRouteId]);
 
+
+
+
+
 const selectedRoute = detailledLine?.routes.find(
     (route) => route.id === selectedRouteId
 );
+
+useEffect(() => {
+    if (!stops?.length) return;
+
+    setFirstStop(stops[0].name);
+    setLastStop(stops[stops.length - 1 ].name)
+    
+}, [stops, selectedRoute?.direction]);
     
     return (
         <div className="line-detail">
@@ -243,14 +259,43 @@ const selectedRoute = detailledLine?.routes.find(
 
                         {
                             selectedRoute && (
-                                <p>
-                                    Current direction: {" "}
+                                <div>
+                                    <p>
+                                        Current direction: {" "}
                                     {
                                         selectedRoute.direction === "outbound"
-                                        ? "Outbound"
+                                        ? "Outbound" 
                                         : "Inbound"
                                     }
-                                </p>
+
+                                    </p>
+
+                                        <p
+                                    className="flex items-center justify-center gap-2"
+                                    >
+                                        <span
+                                    className="font-bold"
+                                    >
+                                        {firstStop}
+                                    </span>
+
+                                    <span>
+                                        <ArrowRightIcon weight="bold" />
+                                    </span>
+
+                                    <span
+                                    className="font-bold"
+                                    >
+                                        {lastStop}
+                                    </span>
+
+                                    </p>
+
+                                    
+                                    
+                                    
+
+                                </div> 
                             )
                         }
 
