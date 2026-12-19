@@ -91,12 +91,60 @@
     justify-items-center
     grid-cols-1 
     mx-auto
-    hover:cursor-pointer
 }
 
-
+.direction-button {
+    @apply
+    hover:cursor-pointer
+    min-w-24
+    min-h-10
+}
 
 .direction-section {
     @apply
     m-5
+}
+
+.stop-link {
+    @apply
+    hover:cursor-pointer
+    min-w-38
+    min-h-10
+}
+
+.line-number {
+    @apply
+    rounded-2xl
+}
+
+.loading-container {
+    @apply
+    rounded-lg
+    h-32
+    w-full
+    m-5
+    mx-auto
+}
+
+.loading-cover {
+    @apply
+    hover:cursor-wait
+    flex
+    flex-col
+    gap-2.5
+    w-3xl
+    mx-auto
+
+}
+
+.loading-Card {
+    @apply
+    flex 
+    flex-col 
+    gap-4 
+    md:grid-cols-2 
+    ml-10
+    mr-10 
+    mt-5 
+    mb-5
 }

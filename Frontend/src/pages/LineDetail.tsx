@@ -2,7 +2,7 @@ import { useNavigate, useNavigationType, useParams } from "react-router-dom";
 import './Lines';
 import './LineDetail.css'
 import { useEffect, useState, type ReactNode } from "react";
-import { Button, GlassCard, } from "@glinui/ui";
+import { Button, GlassCard, Skeleton, Card } from "@glinui/ui";
 import { ArrowRightIcon, ArrowLeftIcon } from "@phosphor-icons/react";
 
 type Line ={
@@ -210,7 +210,33 @@ useEffect(() => {
         <div className="line-detail">
             {
                 loadingLine 
-                ? <p>Loading Line...</p>
+                ? (
+                    <div
+                    className="loading-cover"
+                    >
+                        <p className="mt-10">Loading Line...</p>
+
+                        <Card
+                        className="loading-Card"
+                        aria-busy="true"
+                        aria-label="Loading post"
+                        >
+                            <Skeleton className="loading-container" /> 
+                            <Skeleton className="loading-container" /> 
+
+                        </Card>
+
+                        <Card
+                        className="loading-Card"
+                        aria-busy="true"
+                        aria-label="Loading post"
+                        >
+                            <Skeleton className="loading-container" />
+
+                        </Card>
+                    </div>
+                
+                )
                 : serverError && !detailledLine 
                     ? <p>{serverError}</p>
                 : detailledLine ? (
