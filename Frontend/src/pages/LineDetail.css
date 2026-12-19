@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@layer base {
+    .line-detail {
+        background: var(--gradient-blue);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: var(--color-text-body);
+        font-family: 'Dosis';
+        overflow-x: hidden;
+        min-width: 320px;
+    }
+}
+
+
+
 .lines-head {
     @apply
     w-auto
@@ -8,13 +23,23 @@
 }
 
 .line-stops {
-    background: var(--line-color);
-    @apply
-    list-none
-    p-0
-    m-0
-
-    relative
+    position: relative;
+    list-style: none;
+    width: 100%;
+    max-width: 700px;
+    padding: 0;
+    margin: 24px auto;
+    background: transparent;    
+}
+.line-stops::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 32px;
+    bottom: 32px;
+    width: 6px;
+    background-color: var(--line-color);
+    border-radius: 4px;
 }
 
 .line-stop {
@@ -24,17 +49,6 @@
     items-center
     min-h-16
     relative
-}
-
-.line-stop::before {
-    content: "";
-    @apply
-    absolute
-    left-3.5
-    top-0
-    bottom-0
-    w-1.5
-    bg-[--line-color]
 }
 
 .line-stopMarker {
@@ -50,6 +64,38 @@
 }
 
 .stop-item {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--line-color);
+    padding: 10px 0;
+    border-bottom: 2px solid var(--line-color);
+    text-align: left;
+}
+
+.stop-name {
+    padding: 5px;
+}
+
+.back-button-LineDetail {
+    padding-top: 5px;
+    align-content: start;
+}
+
+.back-button-Text {
+    padding: 5px;
+}
+
+.direction-buttons {
+    @apply
+    flex
+    flex-col
+    gap-1
+    items-center
+    justify-items-center
+    grid-cols-1 
+    mx-auto
+}
+
+
+
+.direction-section {
+    @apply
+    m-5
 }

@@ -3,7 +3,7 @@ import './Lines';
 import './LineDetail.css'
 import { useEffect, useState } from "react";
 import { Button, GlassCard, } from "@glinui/ui";
-import { ArrowRightIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon, ArrowLeftIcon } from "@phosphor-icons/react";
 
 type Line ={
     id: number;
@@ -199,7 +199,7 @@ const selectedRoute = detailledLine?.routes.find(
                     ? <p>{serverError}</p>
                 : detailledLine ? (
                     <>
-                    <GlassCard className="lines-head">
+                    <GlassCard className="lines-head ">
                         <div className="line-number"
                         style={{backgroundColor: detailledLine.color}}
                         >
@@ -244,7 +244,7 @@ const selectedRoute = detailledLine?.routes.find(
                         {
                             selectedRoute && (
                                 <p>
-                                    Direction: {" "}
+                                    Current direction: {" "}
                                     {
                                         selectedRoute.direction === "outbound"
                                         ? "Outbound"
@@ -272,9 +272,12 @@ const selectedRoute = detailledLine?.routes.find(
                                                     <span className="line-stopMarker" />
                                                         
                                                     <div className="stop-item">
+                                                        <span className="stop-position">
+                                                            {stopNmbr + 1}
+                                                        </span>
                                                         <span className="stop-name">
                                                             {stop.name}
-                                                        </span>
+                                                        </span>                                                   
 
                                                     <Button
                                                     variant="outline"
@@ -283,11 +286,6 @@ const selectedRoute = detailledLine?.routes.find(
                                                         navigateTo(`/stops/${stop.id}`);
                                                     }}
                                                     >
-                                                        <span className="stop-position">
-                                                            {stopNmbr + 1}
-                                                        </span>
-                                                         
-
                                                         <span className="stop-name">
                                                             {stop.name}
                                                         </span>
@@ -312,9 +310,16 @@ const selectedRoute = detailledLine?.routes.find(
                 <Button
                 variant="matte"
                 onClick={() => navigateTo("/lines")}
-                className="navigationButton"
+                className="back-button-LineDetail"
                 >
-                    Back to lines
+                    <span>
+                        <ArrowLeftIcon weight="bold" />
+                    </span>
+
+                    <span className="back-button-Text">
+                        Back to lines
+                    </span>
+                    
                 </Button>
 
         </div>
