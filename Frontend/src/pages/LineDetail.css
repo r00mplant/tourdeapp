@@ -99,8 +99,13 @@
 .direction-button {
     @apply
     hover:cursor-pointer
-    min-w-24
     min-h-10
+    w-auto
+    flex
+    items-center
+    whitespace-nowrap
+    gap-2
+
 }
 
 .direction-section {

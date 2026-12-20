@@ -207,219 +207,182 @@ useEffect(() => {
 }, [stops, selectedRoute?.direction]);
     
     return (
-        <div className="line-detail">
-            {
-                loadingLine 
-                ? (
-                    <div
-                    className="loading-cover"
-                    >
-                        <p className="mt-10">Loading Line...</p>
+      <div className="line-detail">
+        {loadingLine ? (
+          <div className="loading-cover">
+            <p className="mt-10">Loading Line...</p>
 
-                        <Card
-                        className="loading-Card"
-                        aria-busy="true"
-                        aria-label="Loading post"
-                        >
-                            <Skeleton className="loading-container" /> 
-                            <Skeleton className="loading-container" /> 
+            <Card
+              className="loading-Card"
+              aria-busy="true"
+              aria-label="Loading post"
+            >
+              <Skeleton className="loading-container" />
+              <Skeleton className="loading-container" />
+            </Card>
 
-                        </Card>
+            <Card
+              className="loading-Card"
+              aria-busy="true"
+              aria-label="Loading post"
+            >
+              <Skeleton className="loading-container" />
+            </Card>
+          </div>
+        ) : serverError && !detailledLine ? (
+          <p>{serverError}</p>
+        ) : detailledLine ? (
+          <>
+            <GlassCard className="lines-head ">
+              <div
+                className="line-number"
+                style={{ backgroundColor: detailledLine.color }}
+              >
+                Line Number {detailledLine.number}
+              </div>
+              <div>
+                <h2>{detailledLine.name}</h2>
+                <p>Type: {detailledLine.type}</p>
+              </div>
+            </GlassCard>
 
-                        <Card
-                        className="loading-Card"
-                        aria-busy="true"
-                        aria-label="Loading post"
-                        >
-                            <Skeleton className="loading-container" />
+            <section className="direction-section">
+              <h3>Direction</h3>
+              <div className="direction-buttons">
+                {detailledLine.routes.map((route) => (
+                  <Button
+                    key={route.id}
+                    variant="frosted"
+                    className={
+                      selectedRouteId === route.id
+                        ? "direction-button active"
+                        : "direction-button"
+                    }
+                    onClick={() => {
+                      setSelectedRouteId(route.id);
+                    }}
+                  >
+                    {route.direction === "outbound" ? (
+                      <p className="flex items-center justify-center gap-2">
+                        <span className="font-bold">{firstStop}</span>
 
-                        </Card>
-                    </div>
-                
-                )
-                : serverError && !detailledLine 
-                    ? <p>{serverError}</p>
-                : detailledLine ? (
-                    <>
-                    <GlassCard className="lines-head ">
-                        <div className="line-number"
-                        style={{backgroundColor: detailledLine.color}}
-                        >
-                            Line Number {detailledLine.number}
-                        </div>
-                        <div>
-                            <h2>{detailledLine.name}</h2>
-                            <p>Type: {detailledLine.type}</p>
-                        </div>
-                    </GlassCard>
+                        <span>
+                          <ArrowRightIcon weight="bold" />
+                        </span>
 
-                    <section className="direction-section">
-                        <h3>Direction</h3>
-                        <div className="direction-buttons">
-                            {detailledLine.routes.map((route) => (
-                            <Button
-                            key={route.id}
-                            variant="liquid"
-                            className={
-                                selectedRouteId === route.id
-                                ? "direction-button active"
-                                : "direction-button"
-                            }
-                            onClick={() => {
-                                setSelectedRouteId(route.id)
-                            }}
-                            >
-                                {
-                                    route.direction === "outbound"
-                                    ? "Outbound"
-                                    : "Inbound"
-                                }
-                            </Button>
-                        ))}
+                        <span className="font-bold">{lastStop}</span>
+                      </p>
+                    ) : (
+                      <p className="flex items-center justify-center gap-2">
+                        <span className="font-bold">{lastStop}</span>
 
-                        </div>
-                    </section>
+                        <span>
+                          <ArrowRightIcon weight="bold" />
+                        </span>
 
-                    <section className="stops-section">
-                        <h3>Stops</h3>
+                        <span className="font-bold">{firstStop}</span>
+                      </p>
+                    )}
+                  </Button>
+                ))}
+              </div>
+            </section>
 
-                        {
-                            selectedRoute && (
-                                <div>
-                                    <p>
-                                        Current direction: {" "}
-                                    {
-                                        selectedRoute.direction === "outbound"
-                                        ? "Outbound" 
-                                        : "Inbound"
-                                    }
+            <section className="stops-section">
+              <h3>Stops</h3>
 
-                                    </p>
+              {selectedRoute && (
+                <div>
+                  <p>
+                    Current direction:{" "}
+                    {selectedRoute.direction === "outbound"
+                      ? "Outbound"
+                      : "Inbound"}
+                  </p>
 
-                                        <p
-                                    className="flex items-center justify-center gap-2"
-                                    >
-                                        <span
-                                    className="font-bold"
-                                    >
-                                        {firstStop}
-                                    </span>
+                  <p className="flex items-center justify-center gap-2">
+                    <span className="font-bold">{firstStop}</span>
 
-                                    <span>
-                                        <ArrowRightIcon weight="bold" />
-                                    </span>
-
-                                    <span
-                                    className="font-bold"
-                                    >
-                                        {lastStop}
-                                    </span>
-
-                                    </p>
-
-                                    
-                                    
-                                    
-
-                                </div> 
-                            )
-                        }
-
-                        {
-                            loadingStops 
-                            ? ( 
-                            <div 
-                            className="loading-cover"
-                            >
-                                <p
-                                className="p-5"
-                                > Loading Stops...</p>
-
-                                <Card
-                                className="loading-Card mx-auto w-auto h-auto"
-                                >
-                                    <Skeleton className="loading-Stop" />
-                                    <Skeleton className="loading-Stop" />
-                                    <Skeleton className="loading-Stop" />
-                                    <Skeleton className="loading-Stop" />
-                                    <Skeleton className="loading-Stop" />
-
-                                </Card>
-                            </div>
-                            
-                            )
-                            : serverError 
-                                ? (<p>{serverError}</p>)
-                                : stops.length === 0 
-                                    ? ( <p>No stops on this route </p>)
-                                    : (
-                                        <ol className="line-stops"
-                                        style={{
-                                            "--line-color" : detailledLine.color
-                                        } as React.CSSProperties }>
-
-                                            {stops.map((stop, stopNmbr) => (
-                                                <li key={stop.id} className="line-stop">
-                                                    <span className="line-stopMarker" />
-                                                        
-                                                    <div className="stop-item">
-                                                        <span className="stop-position">
-                                                            {stopNmbr + 1}
-                                                        </span>
-                                                        <span className="stop-name">
-                                                            {stop.name}
-                                                        </span>  
-                                                        <div 
-                                                        className="flex object-right">
-                                                        <Button
-                                                            variant="glass"
-                                                            className="stop-link"
-                                                            onClick={() => {
-                                                            navigateTo(`/stops/${stop.id}`);
-                                                            }}
-                                                            >
-                                                        <span className="stop-name">
-                                                            {stop.name}
-                                                        </span>
-
-                                                        <span>
-                                                            <ArrowRightIcon weight="bold" />
-                                                        </span>
-                                                    </Button>
-                                                            
-                                                    </div>                                                 
-
-                                                    
-
-                                                    </div>
-                                                    
-                                                </li>
-                                            ))}
-                                        </ol>
-                                    )}
-                    </section>
-
-                    </>
-                ) 
-                : (<p> Line not found.</p>)}
-
-                <Button
-                variant="matte"
-                onClick={() => navigateTo("/lines")}
-                className="back-button-LineDetail"
-                >
                     <span>
-                        <ArrowLeftIcon weight="bold" />
+                      <ArrowRightIcon weight="bold" />
                     </span>
 
-                    <span className="back-button-Text">
-                        Back to lines
-                    </span>
-                    
-                </Button>
+                    <span className="font-bold">{lastStop}</span>
+                  </p>
+                </div>
+              )}
 
-        </div>
-    )
+              {loadingStops ? (
+                <div className="loading-cover">
+                  <p className="p-5"> Loading Stops...</p>
+
+                  <Card className="loading-Card mx-auto w-auto h-auto">
+                    <Skeleton className="loading-Stop" />
+                    <Skeleton className="loading-Stop" />
+                    <Skeleton className="loading-Stop" />
+                    <Skeleton className="loading-Stop" />
+                    <Skeleton className="loading-Stop" />
+                  </Card>
+                </div>
+              ) : serverError ? (
+                <p>{serverError}</p>
+              ) : stops.length === 0 ? (
+                <p>No stops on this route </p>
+              ) : (
+                <ol
+                  className="line-stops"
+                  style={
+                    {
+                      "--line-color": detailledLine.color,
+                    } as React.CSSProperties
+                  }
+                >
+                  {stops.map((stop, stopNmbr) => (
+                    <li key={stop.id} className="line-stop">
+                      <span className="line-stopMarker" />
+
+                      <div className="stop-item">
+                        <span className="stop-position">{stopNmbr + 1}</span>
+                        <span className="stop-name">{stop.name}</span>
+                        <div className="flex object-right">
+                          <Button
+                            variant="glass"
+                            className="stop-link"
+                            onClick={() => {
+                              navigateTo(`/stops/${stop.id}`);
+                            }}
+                          >
+                            <span className="stop-name">{stop.name}</span>
+
+                            <span>
+                              <ArrowRightIcon weight="bold" />
+                            </span>
+                          </Button>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </section>
+          </>
+        ) : (
+          <p> Line not found.</p>
+        )}
+
+        <Button
+          variant="matte"
+          onClick={() => navigateTo("/lines")}
+          className="back-button-LineDetail"
+        >
+          <span>
+            <ArrowLeftIcon weight="bold" />
+          </span>
+
+          <span className="back-button-Text">Back to lines</span>
+        </Button>
+      </div>
+    );
 }
 
 export default LineDetail
