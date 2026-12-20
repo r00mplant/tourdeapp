@@ -47,8 +47,8 @@ function LineDetail() {
     const [loadingLine, setLoadingLine] = useState(true);
     const [loadingStops, setLoadingStops] = useState(false);
     const [maxPosStops, setMaxPosStops] = useState<Stop | null>(null);
-    const [firstStop, setFirstStop] = useState<string> ("");
-    const [lastStop, setLastStop] = useState<string> ("");
+    /*const [firstStop, setFirstStop] = useState<string> ("");
+    const [lastStop, setLastStop] = useState<string> ("");*/
 
 
     const navigateTo = useNavigate()
@@ -198,13 +198,16 @@ const selectedRoute = detailledLine?.routes.find(
     (route) => route.id === selectedRouteId
 );
 
-useEffect(() => {
-    if (!stops?.length) return;
+const firstStop = 
+    selectedRoute?.direction === "outbound"
+    ? stops[0]?.name ?? ""
+    : stops[stops.length - 1]?.name ?? "";
 
-    setFirstStop(stops[0].name);
-    setLastStop(stops[stops.length - 1 ].name)
-    
-}, [stops, selectedRoute?.direction]);
+
+const lastStop = 
+    selectedRoute?.direction === "outbound"
+    ? stops[stops.length - 1]?.name ?? ""
+    : stops[0]?.name ?? "";
     
     return (
       <div className="line-detail">
@@ -249,8 +252,8 @@ useEffect(() => {
             <section className="direction-section">
               <h3>Direction</h3>
               <div className="direction-buttons">
-                {detailledLine.routes.map((route) => (
-                  <Button
+                {detailledLine.routes.map((route) => (  
+                        <Button                   
                     key={route.id}
                     variant="frosted"
                     className={
@@ -259,10 +262,14 @@ useEffect(() => {
                         : "direction-button"
                     }
                     onClick={() => {
+                        console.log("Cllicked route: ", route.id);
+                        console.log("Selected route before: ", selectedRouteId);
+
                       setSelectedRouteId(route.id);
                     }}
                   >
-                    {route.direction === "outbound" ? (
+                    {route.direction === "outbound" 
+                    ? (
                       <p className="flex items-center justify-center gap-2">
                         <span className="font-bold">{firstStop}</span>
 
@@ -272,7 +279,8 @@ useEffect(() => {
 
                         <span className="font-bold">{lastStop}</span>
                       </p>
-                    ) : (
+                    ) 
+                    : (
                       <p className="flex items-center justify-center gap-2">
                         <span className="font-bold">{lastStop}</span>
 
@@ -284,6 +292,8 @@ useEffect(() => {
                       </p>
                     )}
                   </Button>
+                                     
+                  
                 ))}
               </div>
             </section>
