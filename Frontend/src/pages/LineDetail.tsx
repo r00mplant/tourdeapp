@@ -311,13 +311,25 @@ const lastStop =
                   </p>
 
                   <p className="flex items-center justify-center gap-2">
-                    <span className="font-bold">{firstStop}</span>
+                    <span className="font-bold">
+                        {
+                            selectedRoute.direction === "outbound"
+                            ? firstStop
+                            : lastStop
+                        }
+                    </span>
 
                     <span>
                       <ArrowRightIcon weight="bold" />
                     </span>
 
-                    <span className="font-bold">{lastStop}</span>
+                    <span className="font-bold">
+                        {
+                            selectedRoute.direction === "outbound"
+                            ? lastStop
+                            : firstStop
+                        }
+                    </span>
                   </p>
                 </div>
               )}
