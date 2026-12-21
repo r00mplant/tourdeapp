@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import './Stylesheet.css'
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Home from  "./pages/Home"
-import { Button } from "@glinui/ui";
+import { Button, GlassNavbar } from "@glinui/ui";
 
 
 import Stops from "./pages/Stops"
@@ -29,7 +29,15 @@ function TdA() {
 
     return (
         <>
-        <div className="topNavBar">
+        <GlassNavbar
+        aria-label="Navigationbar"
+        className="rounded-xl px-5 mt-5 mb-3"
+        >
+            <div>
+                <div>
+                    <img src="" alt="" />
+                </div>
+            </div>
             <Button
             variant="ghost"
             onClick={() => (
@@ -56,7 +64,10 @@ function TdA() {
                 Lines
 
             </Button>
-        </div>        
+        </GlassNavbar>
+        {/*<div className="topNavBar">
+            
+        </div>  */}      
             <Routes>
                 <Route path="/" element={<Home/>} />
                 <Route path="/stops" element={<Stops />} />
