@@ -42,6 +42,7 @@ function TdA() {
                   src="/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1_dark-mode.svg"
                   alt=""
                   className="h-14 w-auto object-contain"
+                  onClick={() => navigateTo("/")}
                 />
               </div>
             </div>
