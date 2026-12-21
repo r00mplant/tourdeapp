@@ -41,7 +41,7 @@ function TdA() {
                 <img
                   src="/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1_dark-mode.svg"
                   alt=""
-                  className="h-14 w-auto object-contain"
+                  className="h-14 w-auto object-contain hover:cursor-pointer"
                   onClick={() => navigateTo("/")}
                 />
               </div>
