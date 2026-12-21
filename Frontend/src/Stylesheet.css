@@ -323,6 +323,20 @@ h1, h2, h3, h4, h5, h6 {
     gap-2
 }
 
+.navBarButton {
+    @apply
+    w-auto
+    min-w-24
+    h-fit
+    px-5
+    py-2.5
+    text-base
+    font-medium
+    text-white
+    text-center
+    my-auto
+}
+
 .navigationButton {
     @apply
     rounded-4xl
@@ -340,3 +354,7 @@ h1, h2, h3, h4, h5, h6 {
     hover:cursor-pointer
 }
 
+nav[aria-label="Navigationbar"] + * {
+    @apply
+    pt-28
+}

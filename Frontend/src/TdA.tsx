@@ -28,55 +28,62 @@ function TdA() {
     stop_id = numStops.length*/ 
 
     return (
-        <>
-        <GlassNavbar
-        aria-label="Navigationbar"
-        className="rounded-xl px-5 mt-5 mb-3"
+      <>
+        <div
+        className="relative min-h-screen"
         >
-            <div>
-                <div>
-                    <img src="" alt="" />
-                </div>
+          <GlassNavbar
+            aria-label="Navigationbar"
+            className="fixed top-0 inset-x-0 z-50 rounded-xl m-10 w-auto h-auto flex flex-row justify-between! items-center px-5 py-2.5 "
+          >
+            <div className="flex flex-row place-items-start">
+              <div>
+                <img
+                  src="/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1_dark-mode.svg"
+                  alt=""
+                  className="h-14 w-auto object-contain"
+                />
+              </div>
             </div>
-            <Button
-            variant="ghost"
-            onClick={() => (
-                navigateTo('/stops')
-            )}>
+            <div className="flex flex-row items-center gap-(--spacing-2) ml-auto">
+              <Button
+                className="navBarButton"
+                variant="ghost"
+                onClick={() => navigateTo("/stops")}
+              >
                 Stops
+              </Button>
 
-            </Button>
-
-            <Button
-            variant="ghost"
-            onClick={() => (
-                navigateTo('/')
-            )}>
+              <Button
+                className="navBarButton"
+                variant="ghost"
+                onClick={() => navigateTo("/")}
+              >
                 Home
+              </Button>
 
-            </Button>
-
-            <Button
-            variant="ghost"
-            onClick={() => (
-                navigateTo('/lines')
-            )}>
+              <Button
+                className="navBarButton"
+                variant="ghost"
+                onClick={() => navigateTo("/lines")}
+              >
                 Lines
-
-            </Button>
-        </GlassNavbar>
-        {/*<div className="topNavBar">
+              </Button>
+            </div>
+          </GlassNavbar>
+          {/*<div className="topNavBar">
             
-        </div>  */}      
-            <Routes>
-                <Route path="/" element={<Home/>} />
-                <Route path="/stops" element={<Stops />} />
-                <Route path="/stops/:stop_id" element={<StopDetail />} />
-                <Route path="/lines" element={<Lines />} />
-                <Route path="/lines/:line_id" element={< LineDetail />} />
-            </Routes>        
-        </>
-    )
+        </div>  */}
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/stops" element={<Stops />} />
+            <Route path="/stops/:stop_id" element={<StopDetail />} />
+            <Route path="/lines" element={<Lines />} />
+            <Route path="/lines/:line_id" element={<LineDetail />} />
+          </Routes>
+        </div>
+      </>
+    );
 
 }
 
