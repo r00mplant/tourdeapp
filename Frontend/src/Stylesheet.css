@@ -312,15 +312,54 @@ h1, h2, h3, h4, h5, h6 {
         }
     }
 
-.topNavBar {
+.navigationBar {
     @apply
-    bg-bg-elevated
-    text-white
-    flex
+    fixed 
+    top-0 
+    inset-x-0 
+    z-50 
+    rounded-xl 
+    m-10 
+    w-auto 
+    h-auto 
+    flex 
+    flex-row 
+    justify-between! 
+    items-center 
+    px-5 
+    py-2.5 
+    max-md:fixed
+    max-md:top-0
+    max-md:inset-x-0
+    max-md:m-2
+    max-md:px-2.5
+    max-md:py-1
+}
+
+.navBarImagePosition {
+    @apply
+    flex 
     flex-row
-    items-center-safe
-    justify-center
-    gap-2
+    place-items-start
+}
+
+.navBarImgLogo {
+    @apply
+    h-28
+    max-md:h-7
+    w-auto 
+    object-contain 
+    hover:cursor-pointer
+}
+
+.navBarItemPosition {
+    @apply
+    flex 
+    flex-row 
+    items-center 
+    gap-2 
+    ml-auto
+    max-md:gap-1
 }
 
 .navBarButton {
@@ -336,9 +375,13 @@ h1, h2, h3, h4, h5, h6 {
     text-center
     my-auto
     hover:cursor-pointer
+    max-md:min-w-12
+    max-md:px-2.5
+    max-md:py-1
+    max-md:text-sm
 }
 
-.navigationButton {
+.navigationButton { /* Currently not used */
     @apply
     rounded-4xl
     shadow-medium

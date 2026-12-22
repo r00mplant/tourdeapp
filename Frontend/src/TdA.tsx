@@ -34,19 +34,27 @@ function TdA() {
         >
           <GlassNavbar
             aria-label="Navigationbar"
-            className="fixed top-0 inset-x-0 z-50 rounded-xl m-10 w-auto h-auto flex flex-row justify-between! items-center px-5 py-2.5 "
+            className="navigationBar"
           >
-            <div className="flex flex-row place-items-start">
+            <div className="navBarImagePosition">
               <div>
-                <img
-                  src="/TdA _ Logo/SVG/Think-different-Academy_LOGO_oficialni_1_dark-mode.svg"
+                <picture>
+                  <source 
+                  media="(max-width: 767px)" 
+                  srcSet="/TdA_Logo/SVG/Think-different-Academy_LOGO_erb.svg"
+                  />
+
+                  <img
+                  src="/TdA_Logo/SVG/Think-different-Academy_LOGO_oficialni_1_dark-mode.svg"
                   alt=""
-                  className="h-14 w-auto object-contain hover:cursor-pointer"
+                  className="navBarImgLogo"
                   onClick={() => navigateTo("/")}
-                />
+                  />
+
+                </picture>
               </div>
             </div>
-            <div className="flex flex-row items-center gap-(--spacing-2) ml-auto">
+            <div className="navBarItemPosition">
               <Button
                 className="navBarButton"
                 variant="ghost"
