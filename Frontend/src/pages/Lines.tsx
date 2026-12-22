@@ -75,7 +75,7 @@ function Lines() {
         <>
         <div className="lines">
             <h1>
-                Lines on the Thing differrent Academy campus
+                Lines on the Thing Differrent Academy Campus
             </h1>
             <div
             className="listed-Lines"

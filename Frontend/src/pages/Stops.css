@@ -153,6 +153,15 @@
     md:text-base
 }
 
+.stop-propertieContainer {
+    @apply
+    flex 
+    flex-row 
+    items-center 
+    gap-1 
+    md:gap-2
+}
+
 .stop-properties p {
     @apply
     m-0
@@ -163,4 +172,6 @@
 .visitStopButton {
     @apply
     hover:cursor-pointer
+    gap-1
+    md:gap-2
 }

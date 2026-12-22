@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select, Input } from "@glinui/ui";
 import { Field, FieldControl, FieldDescription, FieldLabel } from "../components/ui/field"
 //import {} from "@glinui/ui"
-import { ArrowRightIcon } from "@phosphor-icons/react"
+import { ArrowRightIcon, WheelchairIcon, UmbrellaIcon, CloudIcon, LineVerticalIcon, ProhibitIcon, ReceiptIcon, ReceiptXIcon, SubwayIcon, ChatIcon, ChatCircleIcon, ChatCircleDotsIcon } from "@phosphor-icons/react"
 
 export class Stop {
     id: number;
@@ -460,7 +460,7 @@ function Stops() {
                     className="stop-description"
                   >
                     <div className="stop-information">
-                      
+
                       <h2 className="stop-headLine">{stop.name}</h2>
 
                       <div className="stop-lines">
@@ -489,35 +489,62 @@ function Stops() {
                     <div className="stop-properties">
                       <div>
                         {stop.wheelchair_accessible ? (
-                          <p>Accessible with wheelchair</p>
+                          <div className="stop-propertieContainer">
+                            <WheelchairIcon weight="bold" size={24} />
+                            <p>Accessible with wheelchair</p>
+                          </div>
+                          
                         ) : (
-                          <p>Not accessible with wheelchair</p>
+                          <div className="stop-propertieContainer">
+                            <WheelchairIcon weight="bold" size={18} />
+                            <ProhibitIcon className="absolute rotate-90" size={24} />
+                            {/*<LineVerticalIcon className="absolute rotate-45" weight="bold" size={32}/>*/}
+                            <p>Not accessible with wheelchair</p>
+
+                          </div>
+                          
                         )}
                       </div>
 
                       <div>
                         {stop.has_shelter ? (
-                          <p>Has a shelter</p>
+                          <div className="stop-propertieContainer">
+                            <UmbrellaIcon weight="bold" size={24} />                           
+                            <p>Shelter: available</p>
+                          </div>
                         ) : (
-                          <p>Has no shelter</p>
+                          <div className="stop-propertieContainer">
+                            <CloudIcon weight="bold" size={24} />
+                            <p>Shelter: not available</p>
+                          </div>
+                          
                         )}
                       </div>
 
                       <div>
                         {stop.has_ticket_machine ? (
-                          <p>Ticket machine: available</p>
+                          <div className="stop-propertieContainer">
+                            <ReceiptIcon weight="bold" size={24} />
+                            <p>Ticket machine: available</p>
+                          </div>
+                          
                         ) : (
-                          <p>Ticket machine: not available</p>
+                          <div className="stop-propertieContainer">
+                            <ReceiptXIcon weight="bold" size={24} />
+                            <p>Ticket machine: not available</p>
+
+                          </div>
                         )}
                       </div>
 
-                      <div className="p-2 md:p-4 md:pt-2 md:pb-2 w-full">
+                      <div className="p-2 md:p-4 md:pt-2 md:pb-2 w-full min-h-5 md:min-h-10">
                         <Button
                           variant="glass"
                           className="visitStopButton"
                           onClick={() => navigateTo(`./${stop.id}`)}
                         >
-                          Visit the Stop!
+                          Visit the Stop! 
+                          <ArrowRightIcon weight="bold" />                          
                         </Button>
                       </div>
                     </div>
