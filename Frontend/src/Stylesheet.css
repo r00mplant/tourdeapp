@@ -265,25 +265,25 @@ h1, h2, h3, h4, h5, h6 {
         font-size: 32px;
         line-height: 115%;
         margin: 0 0 8px;
-    }
+}
 
     h4 {
         font-size: 26px;
         line-height: 120%;
         margin: 0 0 6px;
-    }
+}
 
     h5 {
         font-size: 22px;
         line-height: 125%;
         margin: 0 0 6px;
-    }
+}
 
     h6 {
         font-size: 18px;
         line-height: 130%;
         margin: 0 0 4px;
-    }
+}
 
     @media (max-width: 1024px) {
         h1 {
@@ -350,10 +350,7 @@ h1, h2, h3, h4, h5, h6 {
     focus-visible:outline-2 outline-secondary ring-offset-1
 }
 
-.visitStopButton {
-    @apply
-    hover:cursor-pointer
-}
+
 
 nav[aria-label="Navigationbar"] + * {
     @apply

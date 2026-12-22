@@ -255,210 +255,177 @@ function Stops() {
     const navigateTo = useNavigate()
 
     return (
-        <>
+      <>
         <div>
-            <h1>
-                Stops: 
-            </h1>
+          <h1>Stops:</h1>
 
-            <div
-            className="w-full px-4 sm:px-6 lg:px-8"
-            >
-                <Card
-                variant="glass"
-                className="mx-auto w-full max-w-3x1"
+          <div className="w-full px-4 sm:px-6 lg:px-8">
+            <Card variant="glass" className="mx-auto w-full max-w-3x1">
+              <CardHeader>
+                <CardTitle> Search </CardTitle>
+                <CardDescription> Search for Stops </CardDescription>
+              </CardHeader>
+
+              <CardContent className="w-full px-5 sm:px-8 divide-y divide-border/50">
+                <Field
+                  orientation="responsive"
+                  className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 py-4"
                 >
-                    <CardHeader>
-                        <CardTitle> Search </CardTitle>
-                        <CardDescription> Search for Stops </CardDescription>
-                    </CardHeader>
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Search Bar</FieldLabel>
+                    <FieldDescription>Search for a stop</FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <div className="grid gap-3">
+                      <Input
+                        className="w-full"
+                        value={searchStopName}
+                        variant="liquid"
+                        onChange={(event) =>
+                          setSearchStopName(event.target.value)
+                        }
+                      />
+                    </div>
+                  </FieldControl>
+                </Field>
+                <Field orientation="responsive" className="py-3.5 first:pt-0">
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Shelter</FieldLabel>
 
-                    <CardContent className="w-full px-5 sm:px-8 divide-y divide-border/50">
+                    <FieldDescription>
+                      Whether the stop has a shelter
+                    </FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <Select
+                      variant="frosted"
+                      className="md:w-36"
+                      value={has_shelter?.toString() ?? ""}
+                      onChange={(event) => {
+                        setHasShelter(
+                          event.target.value === "true"
+                            ? true
+                            : event.target.value === "false"
+                              ? false
+                              : undefined,
+                        );
+                      }}
+                      options={[
+                        { value: "", label: "---" },
+                        { value: "true", label: "available" },
+                        { value: "false", label: "not available" },
+                      ]}
+                    />
+                  </FieldControl>
+                </Field>
 
-                        <Field orientation="responsive" className="grid grid-cols-1 md:grid-cols-2 items-center gap-4 py-4">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel> 
-                                    Search Bar
-                                </FieldLabel>
-                                <FieldDescription> 
-                                    Search for a stop 
-                                </FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <div
-                                className="grid gap-3"
-                                >
-                                <Input 
-                                className="w-full"
-                                    value={searchStopName}
-                                    variant="liquid"
-                                    onChange={(event) => setSearchStopName(event.target.value)}
-                                />
-                                </div>                                
-                            </FieldControl>
-                        </Field>
-                        <Field orientation="responsive" className="py-3.5 first:pt-0">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel> 
-                                    Shelter
-                                </FieldLabel>
+                <Field orientation="responsive" className="py-3.5 first:pt-0">
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Ticket machine</FieldLabel>
 
-                                <FieldDescription> 
-                                    Whether the stop has a shelter
-                                </FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <Select
-                                variant="frosted"
-                                className="md:w-36"
-                                value={has_shelter?.toString() ?? ""}
-                                onChange={(event) => {
-                                    setHasShelter(
-                                        event.target.value === "true"
-                                        ? true
-                                        : event.target.value === "false"
-                                            ?false
-                                            : undefined
-                                    );
-                                }}
-                                options={[
-                                    {value: "", label: "---"},
-                                    {value: "true", label: "available"},
-                                    {value: "false", label: "not available"}
-                                ]}
+                    <FieldDescription>
+                      Whether a ticket machine is available
+                    </FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <Select
+                      variant="frosted"
+                      className="md:w-36"
+                      value={ticket_machine_available?.toString() ?? ""}
+                      onChange={(event) => {
+                        setTicketmachineAvailable(
+                          event.target.value === "true"
+                            ? true
+                            : event.target.value === "false"
+                              ? false
+                              : undefined,
+                        );
+                      }}
+                      options={[
+                        { value: "", label: "---" },
+                        { value: "true", label: "available" },
+                        { value: "false", label: "not available" },
+                      ]}
+                    />
+                  </FieldControl>
+                </Field>
 
-                                />
-                            </FieldControl>
+                <Field orientation="responsive" className="py-3.5 first:pt-0">
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Accessible with wheelchair</FieldLabel>
 
-                        </Field>
+                    <FieldDescription>
+                      Whether the stop is accessible with a wheelchair
+                    </FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <Select
+                      variant="frosted"
+                      className="md:w-36"
+                      value={wheelchair_accessible?.toString() ?? ""}
+                      onChange={(event) => {
+                        setWheelchairAccessible(
+                          event.target.value === "true"
+                            ? true
+                            : event.target.value === "false"
+                              ? false
+                              : undefined,
+                        );
+                      }}
+                      options={[
+                        { value: "", label: "---" },
+                        { value: "true", label: "available" },
+                        { value: "false", label: "not available" },
+                      ]}
+                    />
+                  </FieldControl>
+                </Field>
 
-                        <Field orientation="responsive" className="py-3.5 first:pt-0">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel> 
-                                    Ticket machine
-                                </FieldLabel>
+                <Field orientation="responsive" className="py-3">
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Apply search</FieldLabel>
+                    <FieldDescription></FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <Button
+                      variant="outline"
+                      className="inline-flex items-center gap-2"
+                      onClick={() => searchStops()}
+                    >
+                      Apply
+                      <ArrowRightIcon weight="bold" />
+                    </Button>
+                  </FieldControl>
+                </Field>
+                <Field orientation="responsive" className="py-3">
+                  <div className="fieldLabelDescriptionContainer">
+                    <FieldLabel>Clear search</FieldLabel>
+                    <FieldDescription></FieldDescription>
+                  </div>
+                  <FieldControl>
+                    <Button
+                      variant="outline"
+                      className="inline-flex items-center gap-2"
+                      onClick={() => clearSearch()}
+                    >
+                      Clear
+                      <ArrowRightIcon weight="bold" />
+                    </Button>
+                  </FieldControl>
+                </Field>
+              </CardContent>
+            </Card>
+          </div>
 
-                                <FieldDescription> 
-                                    Whether a ticket machine is available 
-                                </FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <Select
-                                variant="frosted"
-                                className="md:w-36"
-                                value={ticket_machine_available?.toString() ?? ""}
-                                onChange={(event) => {
-                                    setTicketmachineAvailable(
-                                        event.target.value === "true"
-                                        ? true
-                                        : event.target.value === "false"
-                                            ?false
-                                            : undefined
-                                    );
-                                }}
-                                options={[
-                                    {value: "", label: "---"},
-                                    {value: "true", label: "available"},
-                                    {value: "false", label: "not available"}
-                                ]}
-
-                                />
-                            </FieldControl>
-
-                        </Field>
-
-                        <Field orientation="responsive" className="py-3.5 first:pt-0">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel> 
-                                    Accessible with wheelchair
-                                </FieldLabel>
-
-                                <FieldDescription> 
-                                    Whether the stop is accessible with a wheelchair 
-                                </FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <Select
-                                variant="frosted"
-                                className="md:w-36"
-                                value={wheelchair_accessible?.toString() ?? ""}
-                                onChange={(event) => {
-                                    setWheelchairAccessible(
-                                        event.target.value === "true"
-                                        ? true
-                                        : event.target.value === "false"
-                                            ?false
-                                            : undefined
-                                    );
-                                }}
-                                options={[
-                                    {value: "", label: "---"},
-                                    {value: "true", label: "available"},
-                                    {value: "false", label: "not available"}
-                                ]}
-
-                                />
-                            </FieldControl>
-
-                        </Field>
-
-                        <Field orientation="responsive" className="py-3">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel>
-                                    Apply search
-                                </FieldLabel>
-                                <FieldDescription></FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <Button
-                                variant="outline"
-                                className="inline-flex items-center gap-2"
-                                onClick={() => (
-                                    searchStops()
-                                )}
-                                >
-                                    Apply
-                                    <ArrowRightIcon weight="bold" />
-                                </Button>
-                            </FieldControl>
-                        </Field>
-                        <Field orientation="responsive" className="py-3">
-                            <div className="fieldLabelDescriptionContainer">
-                                <FieldLabel>
-                                    Clear search
-                                </FieldLabel>
-                                <FieldDescription></FieldDescription>
-                            </div>
-                            <FieldControl>
-                                <Button
-                                variant="outline"
-                                className="inline-flex items-center gap-2"
-                                onClick={() => (
-                                    clearSearch()
-                                )}
-                                >
-                                    Clear
-                                    <ArrowRightIcon weight="bold" />
-                                </Button>
-                            </FieldControl>
-                        </Field>
-                    </CardContent>
-                </Card>
-            </div>
-
-            
-
-        {
-            stops.length === 0
-            ?   ( searchE === true
-                ? <p> The filter does not match the systems stops</p>
-                : <p> This system holds no stops </p>
+          {stops.length === 0 ? (
+            searchE === true ? (
+              <p> The filter does not match the systems stops</p>
+            ) : (
+              <p> This system holds no stops </p>
             )
-            
-                
-
-            : stops.map((stop) => (
-                <Card 
+          ) : (
+            stops.map((stop) => (
+              <Card
                 key={stop.id}
                 variant="glass"
                 className={`stop-card`} /*${
@@ -468,117 +435,100 @@ function Stops() {
                     ? "flex-row-reverse text-right"
                     : "flex-row text-left"
                 }*/
-                >
-                    <div
-                    className="stop-cardLayout">
-                        <div
-                        className="stop-imageContainer">
-                        {
-                            stop.image_url 
-                            ? <div>
-                                <img src={stop.image_url}
-                                alt={stop.name} 
-                                className="stop-image" 
-                                onClick={() => (
-                                navigateTo(`./${stop.id}`)
-                                )}/>
-                            </div>
-                            :   <div className="noStop-image"> <p> no Image </p> </div>
-                        }
-                        </div>
+              >
+                <div className="stop-cardLayout">
+                  <div className="stop-imageContainer">
+                    {stop.image_url ? (
+                      <div>
+                        <img
+                          src={stop.image_url}
+                          alt={stop.name}
+                          className="stop-image"
+                          onClick={() => navigateTo(`./${stop.id}`)}
+                        />
+                      </div>
+                    ) : (
+                      <div className="noStop-image">
+                        {" "}
+                        <p> no Image </p>{" "}
+                      </div>
+                    )}
+                  </div>
 
-                        <div
-                        className="stop-information">
-                            <h2>
-                                {stop.name}
-                            </h2>
+                  <div
+                    aria-label="stop description"
+                    className="stop-description"
+                  >
+                    <div className="stop-information">
+                      
+                      <h2 className="stop-headLine">{stop.name}</h2>
 
-                            <div
-                        className="stop-lines"
-                        >
-                            
-                            <h3
-                            className="stop-linesTitle"
+                      <div className="stop-lines">
+                        <h4 className="stop-linesTitle">
+                          Lines serving this stop:
+                        </h4>
+                        <div className="flex flex-row items-center justify-center gap-1">
+                          {(stopLines[stop.id] ?? []).map((line) => (
+                            <span
+                              key={line.id}
+                              className="stop-lineBadage"
+                              style={{
+                                backgroundColor: line.color,
+                              }}
+                              onClick={() => {
+                                navigateTo(`/lines/${line.id}`);
+                              }}
                             >
-                                Lines serving this stop: 
-                            </h3>
-                            
-                            
-                            {
-                                (stopLines[stop.id] ?? []).map((line) => (
-                                    <span
-                                    key={line.id}
-                                    className="stop-lineBadage"
-                                    style={{
-                                        backgroundColor: line.color
-                                    }}
-                                    onClick={() => {
-                                        navigateTo(`/lines/${line.id}`)
-                                    }}
-                                    >
-                                        {line.number}
-
-                                    </span>
-                                    
-                                           
-                                        
-                                    
-                                ))
-                            }
-
-                        </div>                            
-
+                              {line.number}
+                            </span>
+                          ))}
                         </div>
-
-                        <div
-                        className="stop-properties">
-                            <div>
-                            {
-                                stop.wheelchair_accessible
-                                ? <p>Accessible with wheelchair</p>
-                                : <p>Not accessible with wheelchair</p>
-                            }
-                        </div>
-
-                        <div>
-                            {
-                                stop.has_shelter
-                                ? <p>Has a shelter</p>
-                                : <p>Has no shelter</p>
-                            }
-                        </div>
-
-                        <div>
-                            {
-                                stop.has_ticket_machine
-                                ? <p>Ticket machine: available</p>
-                                : <p>Ticket machine: not available</p>
-                            }
-                        </div>
-
-                        <div className="p-10">
-                            <Button 
-                                variant="glass"
-                                className="visitStopButton"   
-                                onClick={() => (
-                                    navigateTo(`./${stop.id}`)
-                                )}
-                            >
-                                Visit the Stop!
-                            </Button>
-                        </div>
-                        </div>
+                      </div>
                     </div>
-                </Card>
-            ))
-        }    
-        
-            
-        
 
+                    <div className="stop-properties">
+                      <div>
+                        {stop.wheelchair_accessible ? (
+                          <p>Accessible with wheelchair</p>
+                        ) : (
+                          <p>Not accessible with wheelchair</p>
+                        )}
+                      </div>
+
+                      <div>
+                        {stop.has_shelter ? (
+                          <p>Has a shelter</p>
+                        ) : (
+                          <p>Has no shelter</p>
+                        )}
+                      </div>
+
+                      <div>
+                        {stop.has_ticket_machine ? (
+                          <p>Ticket machine: available</p>
+                        ) : (
+                          <p>Ticket machine: not available</p>
+                        )}
+                      </div>
+
+                      <div className="p-2 md:p-4 md:pt-2 md:pb-2 w-full">
+                        <Button
+                          variant="glass"
+                          className="visitStopButton"
+                          onClick={() => navigateTo(`./${stop.id}`)}
+                        >
+                          Visit the Stop!
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))
+          )}
         </div>
-        </>
-    )
+      </>
+    );
 }
 
 export default Stops

@@ -34,13 +34,12 @@
     items-center
     gap-2
     mt-3
+    max-md:mt-1.5
 }
 
 .stop-linesTitle {
     @apply
     m-0
-    text-base
-    font-normal
 }
 
 .stop-card {
@@ -52,20 +51,23 @@
 }
 
 .stop-cardLayout {
-    @apply
+  @apply
     grid
-    grid-cols-1
-    items-center
-    gap-4
-    p-2
-    md:grid-cols-[1.1fr_1fr]
+    grid-cols-2              
+    gap-2                     
+    p-0.5                     
+    md:grid-cols-[1.1fr_1fr]  
+    md:items-center
+    md:gap-4
+    md:p-2
 }
 
 .stop-imageContainer {
     @apply
-    h-50
+    h-48
     w-full
     md:h-87.5
+    my-auto
 }
 
 .stop-image {
@@ -86,13 +88,31 @@
     justify-center
 }
 
+.stop-description {
+    @apply
+    max-md:text-xs
+}
+
 .stop-information {
     @apply
     flex
     flex-col
-    items-center
-    gap-6
-    text-center
+    items-start
+    md:items-center
+    gap-1
+    md:gap-2
+    text-left
+    md:text-center
+    text-2xl
+}
+
+.stop-headLine {
+    font-size: 43;
+    @media (width >= 48rem) {
+        font-size: 32px;
+    }
+    @apply
+    max-md:font-bold
 }
 
 .stop-lines {
@@ -100,19 +120,22 @@
     flex
     flex-col
     items-center
-    gap-2.5
+    gap-0.5
+    md:gap-2.5
+    max-md:items-start
 }
 
 .stop-lineBadage {
     @apply
     inline-flex
-    min-w-6.5
+    w-6
     items-center
     justify-center
-    rounded-[3px]
+    rounded-sm
     px-2
     py-0.5
     text-[0.85rem]
+    max-md:text-xs
     font-bold
     text-white
     hover:cursor-pointer
@@ -122,11 +145,22 @@
     @apply
     flex
     flex-col
-    gap-2
+    gap-0.5
+    md:gap-2
     text-white
+    text-left
+    md:text-center
+    md:text-base
 }
 
 .stop-properties p {
     @apply
     m-0
+    text-left
+    md:text-center
+}
+
+.visitStopButton {
+    @apply
+    hover:cursor-pointer
 }
